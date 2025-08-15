@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaedah Rawatan dan Pemulihan Terapi Biologi</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #presentation-container {
+            width: 900px;
+            height: 600px;
+            position: relative;
+            background-color: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease-in-out, visibility 0.6s;
+            padding: 40px 60px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: #fff;
+        }
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .slide h1, .slide h2 {
+            color: #005A9C;
+            margin-bottom: 20px;
+        }
+        .slide h1 { font-size: 2.8em; }
+        .slide h2 { font-size: 2.2em; }
+        .slide p, .slide li {
+            font-size: 1.15em;
+            line-height: 1.6;
+            text-align: left;
+            max-width: 85%;
+        }
+        .slide ul { list-style-type: '✔  '; padding-left: 30px; }
+
+        /* Navigation */
+        .nav-controls {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .nav-btn {
+            background-color: #0078D4;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .nav-btn:hover { background-color: #005A9C; }
+        #slide-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 1em;
+            color: #666;
+        }
+
+        /* Interactive Elements */
+        .interactive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .grid-item {
+            background-color: #e9f5ff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #0078D4;
+            cursor: default;
+        }
+        .grid-item h3 { margin-top: 0; color: #005A9C; }
+        
+        /* Specific Slide Styles */
+        #slide1 { background: linear-gradient(135deg, #0078D4, #005A9C); color: white;}
+        #slide1 h1, #slide1 p { color: white; }
+
+        /* Quiz Styles */
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 80%;
+            margin-top: 20px;
+        }
+        .quiz-option {
+            background-color: #e9f5ff;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #0078D4;
+            cursor: pointer;
+            transition: background-color 0.3s, border-color 0.3s;
+            text-align: left;
+        }
+        .quiz-option:hover {
+            background-color: #cce5ff;
+        }
+        .quiz-option.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        .quiz-option.incorrect {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        .quiz-feedback {
+            font-size: 1.2em;
+            min-height: 25px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="presentation-container">
+
+        <!-- Slide 1: Title -->
+        <div class="slide active" id="slide1">
+            <h1>Kaedah Rawatan dan Pemulihan Terapi Biologi</h1>
+            <p style="font-size: 1.5em; text-align: center;">Satu Persembahan Interaktif</p>
+        </div>
+
+        <!-- Slide 2: Introduction -->
+        <div class="slide" id="slide2">
+            <h2>Apakah Terapi Biologi?</h2>
+            <p>Terapi biologi, juga dikenali sebagai terapi somatik, adalah pendekatan rawatan yang berdasarkan model perubatan.</p>
+            <ul>
+                <li>Ia menganggap gangguan mental berpunca daripada masalah dalam fungsi biologi badan, terutamanya otak.</li>
+                <li>Fokusnya adalah pada genetik, neurokimia (bahan kimia dalam otak), dan struktur otak.</li>
+                <li>Matlamatnya adalah untuk merawat "penyakit" mental dengan intervensi fizikal.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 3: Overview -->
+        <div class="slide" id="slide3">
+            <h2>3 Rawatan Biologi Utama</h2>
+            <p style="text-align:center;">Kita akan meneroka tiga kaedah utama dalam terapi biologi:</p>
+            <div class="interactive-grid">
+                <div class="grid-item"><h3>1. Penggunaan Ubat-ubatan</h3><p>(Psikofarmakologi)</p></div>
+                <div class="grid-item"><h3>2. Terapi Elektrokonvulsif (TEK)</h3><p>(ECT)</p></div>
+                <div class="grid-item"><h3>3. Terapi Psikosurgeri</h3><p>(Pembedahan Otak)</p></div>
+            </div>
+        </div>
+
+        <!-- Section 1: Medication -->
+        <div class="slide" id="slide4">
+            <h2>1. Penggunaan Ubat-ubatan (Psikofarmakologi)</h2>
+            <p>Ini adalah kaedah rawatan biologi yang paling lazim digunakan.</p>
+            <p>Ia melibatkan penggunaan ubat psikoaktif untuk mengubah mood, pemikiran, atau tingkah laku dengan mempengaruhi aktiviti neurotransmiter di dalam otak.</p>
+            <p>Terdapat beberapa kelas utama ubat-ubatan ini.</p>
+        </div>
+        <div class="slide" id="slide5">
+            <h2>Ubat Antipsikotik</h2>
+            <ul>
+                <li><strong>Digunakan untuk:</strong> Merawat psikosis, terutamanya dalam skizofrenia.</li>
+                <li><strong>Cara Bertindak:</strong> Kebanyakannya berfungsi dengan menyekat reseptor dopamin di otak.</li>
+                <li><strong>Contoh:</strong> Chlorpromazine (Thorazine), Haloperidol (Haldol), Risperidone (Risperdal).</li>
+                <li><strong>Kesan:</strong> Mengurangkan simptom positif seperti halusinasi dan delusi.</li>
+            </ul>
+        </div>
+        <div class="slide" id="slide6">
+            <h2>Ubat Antidepresan</h2>
+            <ul>
+                <li><strong>Digunakan untuk:</strong> Merawat kemurungan, gangguan keresahan, dan beberapa keadaan lain.</li>
+                <li><strong>Cara Bertindak:</strong> Meningkatkan tahap neurotransmiter tertentu seperti serotonin dan norepinefrin. Jenis paling popular ialah SSRI (Selective Serotonin Reuptake Inhibitors).</li>
+                <li><strong>Contoh SSRI:</strong> Fluoxetine (Prozac), Sertraline (Zoloft).</li>
+            </ul>
+        </div>
+        <div class="slide" id="slide7">
+            <h2>Ubat Antikeresahan & Penstabil Mood</h2>
+            <ul>
+                <li><strong>Ubat Antikeresahan (Anxiolytics):</strong>
+                    <ul>
+                        <li><strong>Digunakan untuk:</strong> Mengurangkan keresahan dan ketegangan.</li>
+                        <li><strong>Contoh:</strong> Benzodiazepin seperti Alprazolam (Xanax) dan Diazepam (Valium). Berisiko tinggi untuk ketagihan.</li>
+                    </ul>
+                </li>
+                <li><strong>Penstabil Mood:</strong>
+                    <ul>
+                        <li><strong>Digunakan untuk:</strong> Merawat gangguan bipolar.</li>
+                        <li><strong>Contoh:</strong> Litium Karbonat.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <div class="slide" id="slide8">
+            <h2>Kebaikan & Keburukan Ubat-ubatan</h2>
+            <ul>
+                <li><strong>Kebaikan:</strong>
+                    <ul>
+                        <li>Sangat berkesan untuk mengurangkan simptom yang teruk.</li>
+                        <li>Membolehkan pesakit berfungsi dan mendapat manfaat daripada psikoterapi.</li>
+                        <li>Bertindak lebih cepat berbanding sesetengah terapi.</li>
+                    </ul>
+                </li>
+                <li><strong>Keburukan:</strong>
+                    <ul>
+                        <li>Kesan sampingan yang tidak menyenangkan.</li>
+                        <li>Risiko kebergantungan atau ketagihan.</li>
+                        <li>Hanya merawat simptom, bukan punca masalah.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Section 2: ECT -->
+        <div class="slide" id="slide9">
+            <h2>2. Terapi Elektrokonvulsif (TEK / ECT)</h2>
+            <p>ECT adalah prosedur perubatan yang melibatkan penghantaran arus elektrik yang terkawal melalui otak untuk mencetuskan sawan ringkas.</p>
+            <ul>
+                <li><strong>Digunakan untuk:</strong> Kemurungan yang sangat teruk, terutamanya apabila rawatan lain gagal atau pesakit berisiko tinggi untuk membunuh diri.</li>
+                <li>Ia sering disalahfahami kerana penggambarannya yang negatif dalam media.</li>
+            </ul>
+        </div>
+        <div class="slide" id="slide10">
+            <h2>Prosedur ECT Moden</h2>
+            <p>Prosedur hari ini jauh lebih selamat dan berperikemanusiaan berbanding dahulu.</p>
+            <ol>
+                <li>Pesakit diberi ubat bius (anesthesia) dan pelali otot (muscle relaxant).</li>
+                <li>Elektrod diletakkan di kulit kepala.</li>
+                <li>Arus elektrik yang dikawal dihantar untuk beberapa saat.</li>
+                <li>Ini menyebabkan aktiviti sawan di otak selama kurang seminit, tetapi badan pesakit tidak kejang kerana pelali otot.</li>
+            </ol>
+        </div>
+        <div class="slide" id="slide11">
+            <h2>Kebaikan & Keburukan ECT</h2>
+            <ul>
+                <li><strong>Kebaikan:</strong>
+                    <ul>
+                        <li>Sangat berkesan dan bertindak pantas untuk kemurungan yang teruk.</li>
+                        <li>Boleh menyelamatkan nyawa dalam kes-kes kecemasan.</li>
+                    </ul>
+                </li>
+                <li><strong>Keburukan:</strong>
+                    <ul>
+                        <li>Kesan sampingan utama ialah kehilangan memori jangka pendek dan kekeliruan sementara.</li>
+                        <li>Stigma sosial yang tinggi.</li>
+                        <li>Tidak menyembuhkan penyakit, rawatan susulan diperlukan.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Section 3: Psychosurgery -->
+        <div class="slide" id="slide12">
+            <h2>3. Terapi Psikosurgeri</h2>
+            <p>Psikosurgeri merujuk kepada pembedahan otak yang dilakukan untuk melegakan simptom gangguan mental yang teruk dan tidak dapat dirawat dengan kaedah lain.</p>
+            <ul>
+                <li>Ini adalah rawatan yang <strong>sangat jarang digunakan</strong> dan hanya sebagai pilihan terakhir.</li>
+                <li>Ia melibatkan pemotongan atau penyahaktifan bahagian kecil otak yang spesifik.</li>
+            </ul>
+        </div>
+        <div class="slide" id="slide13">
+            <h2>Sejarah & Psikosurgeri Moden</h2>
+            <ul>
+                <li><strong>Sejarah (Lobotomi):</strong> Prosedur lama yang memotong hubungan di lobus frontal. Ia sering menyebabkan perubahan personaliti yang teruk dan kini tidak lagi diamalkan.</li>
+                <li><strong>Moden:</strong> Jauh lebih jitu dan selamat. Prosedur seperti <em>anterior cingulotomy</em> digunakan untuk merawat Gangguan Obsesif-Kompulsif (OCD) yang ekstrem. Satu lagi teknik ialah Stimulasi Otak Dalam (Deep Brain Stimulation - DBS).</li>
+            </ul>
+        </div>
+        <div class="slide" id="slide14">
+            <h2>Kebaikan & Keburukan Psikosurgeri</h2>
+            <ul>
+                <li><strong>Kebaikan:</strong>
+                    <ul>
+                        <li>Boleh memberikan kelegaan kepada pesakit yang mengalami penderitaan melampau dan tidak bertindak balas kepada semua rawatan lain.</li>
+                    </ul>
+                </li>
+                <li><strong>Keburukan:</strong>
+                    <ul>
+                        <li>Kerosakan otak tidak boleh dipulihkan (irreversible).</li>
+                        <li>Risiko pembedahan yang tinggi.</li>
+                        <li>Kesan sampingan yang tidak dijangka boleh berlaku.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Conclusion & Quiz -->
+        <div class="slide" id="slide15">
+            <h2>Rumusan & Pendekatan Bersepadu</h2>
+            <p>Terapi biologi menawarkan alat yang berkuasa dalam merawat gangguan mental yang teruk.</p>
+            <p>Namun, ia jarang menjadi penyelesaian tunggal. Pendekatan terbaik selalunya menggabungkan:</p>
+            <ul>
+                <li><strong>Rawatan Biologi:</strong> Untuk menstabilkan simptom (cth: ubat-ubatan).</li>
+                <li><strong>Psikoterapi:</strong> Untuk menangani corak pemikiran, tingkah laku, dan isu-isu kehidupan.</li>
+            </ul>
+        </div>
+        <div class="slide" id="slide16">
+            <h2>Kuiz 1/5</h2>
+            <p style="text-align:center;">Apakah kelas ubat yang paling lazim digunakan untuk merawat simptom halusinasi dalam skizofrenia?</p>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q1')">A. Antidepresan</div>
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q1')">B. Antipsikotik</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q1')">C. Penstabil Mood</div>
+            </div>
+            <p class="quiz-feedback" id="q1-feedback"></p>
+        </div>
+        <div class="slide" id="slide17">
+            <h2>Kuiz 2/5</h2>
+            <p style="text-align:center;">Terapi Elektrokonvulsif (ECT) paling kerap digunakan untuk merawat keadaan berikut:</p>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q2')">A. Keresahan ringan</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q2')">B. Fobia spesifik</div>
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q2')">C. Kemurungan yang teruk dan tidak bertindak balas pada rawatan</div>
+            </div>
+            <p class="quiz-feedback" id="q2-feedback"></p>
+        </div>
+        <div class="slide" id="slide18">
+            <h2>Kuiz 3/5</h2>
+            <p style="text-align:center;">Apakah sebab utama psikosurgeri dianggap sebagai rawatan pilihan terakhir?</p>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q3')">A. Kesannya pada otak tidak boleh dipulihkan (irreversible)</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q3')">B. Ia terlalu mahal</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q3')">C. Ia mengambil masa yang terlalu lama untuk berkesan</div>
+            </div>
+            <p class="quiz-feedback" id="q3-feedback"></p>
+        </div>
+        <div class="slide" id="slide19">
+            <h2>Kuiz 4/5</h2>
+            <p style="text-align:center;">Ubat jenis SSRI seperti Prozac berfungsi dengan...</p>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q4')">A. Menyekat reseptor dopamin</div>
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q4')">B. Meningkatkan tahap serotonin di otak</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q4')">C. Mencetuskan sawan kecil di otak</div>
+            </div>
+            <p class="quiz-feedback" id="q4-feedback"></p>
+        </div>
+        <div class="slide" id="slide20">
+            <h2>Kuiz 5/5</h2>
+            <p style="text-align:center;">Pendekatan rawatan biologi adalah berdasarkan model...</p>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q5')">A. Psikodinamik</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q5')">B. Kognitif-Tingkah Laku</div>
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q5')">C. Perubatan</div>
+            </div>
+            <p class="quiz-feedback" id="q5-feedback"></p>
+            <p style="margin-top:20px; font-size:1.5em; color: #005A9C; visibility: hidden;" id="thank-you-message">Pembentangan Selesai. Terima Kasih!</p>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="nav-controls">
+            <button class="nav-btn" id="prevBtn">Sebelumnya</button>
+            <button class="nav-btn" id="nextBtn">Seterusnya</button>
+        </div>
+        <div id="slide-counter"></div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const slideCounter = document.getElementById('slide-counter');
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            currentSlide = index;
+            updateCounter();
+        }
+
+        function updateCounter() {
+            slideCounter.textContent = `Slaid ${currentSlide + 1} / ${totalSlides}`;
+        }
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            if (currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            }
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        });
+        
+        function checkAnswer(optionElement, isCorrect, quizId) {
+            const feedbackEl = document.getElementById(`${quizId}-feedback`);
+            const options = optionElement.parentElement.querySelectorAll('.quiz-option');
+
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+
+            if (isCorrect) {
+                optionElement.classList.add('correct');
+                feedbackEl.textContent = 'Betul! Jawapan yang tepat.';
+                feedbackEl.style.color = '#155724';
+            } else {
+                optionElement.classList.add('incorrect');
+                feedbackEl.textContent = 'Salah. Jawapan yang betul telah ditandakan.';
+                feedbackEl.style.color = '#721c24';
+                
+                options.forEach(opt => {
+                    const clickAttr = opt.getAttribute('onclick');
+                    if (clickAttr && clickAttr.includes('true')) {
+                        opt.classList.add('correct');
+                    }
+                });
+            }
+
+            if (quizId === 'q5') {
+                document.getElementById('thank-you-message').style.visibility = 'visible';
+            }
+        }
+
+        // Initial setup
+        showSlide(0);
+
+    </script>
+</body>
+</html>

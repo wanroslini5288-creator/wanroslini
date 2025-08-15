@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaedah Rawatan dan Pemulihan Psikoterapi</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #presentation-container {
+            width: 900px;
+            height: 600px;
+            position: relative;
+            background-color: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease-in-out, visibility 0.6s;
+            padding: 40px 60px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: #fff;
+        }
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .slide h1, .slide h2 {
+            color: #005A9C;
+            margin-bottom: 20px;
+        }
+        .slide h1 { font-size: 2.8em; }
+        .slide h2 { font-size: 2.2em; }
+        .slide p, .slide li {
+            font-size: 1.15em;
+            line-height: 1.6;
+            text-align: left;
+            max-width: 85%;
+        }
+        .slide ul { list-style-type: '✔  '; padding-left: 30px; }
+
+        /* Navigation */
+        .nav-controls {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .nav-btn {
+            background-color: #0078D4;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .nav-btn:hover { background-color: #005A9C; }
+        #slide-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 1em;
+            color: #666;
+        }
+
+        /* Interactive Elements */
+        .interactive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .grid-item {
+            background-color: #e9f5ff;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #0078D4;
+            cursor: default;
+            font-size: 0.9em;
+        }
+        .grid-item h3 { margin-top: 0; color: #005A9C; }
+        
+        /* Specific Slide Styles */
+        #slide1 { background: linear-gradient(135deg, #0078D4, #005A9C); color: white;}
+        #slide1 h1, #slide1 p { color: white; }
+
+        /* Quiz Styles */
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 80%;
+            margin-top: 20px;
+        }
+        .quiz-option {
+            background-color: #e9f5ff;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #0078D4;
+            cursor: pointer;
+            transition: background-color 0.3s, border-color 0.3s;
+            text-align: left;
+        }
+        .quiz-option:hover {
+            background-color: #cce5ff;
+        }
+        .quiz-option.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        .quiz-option.incorrect {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        .quiz-feedback {
+            font-size: 1.2em;
+            min-height: 25px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="presentation-container">
+
+        <!-- Slide 1: Title -->
+        <div class="slide active" id="slide1">
+            <h1>Kaedah Rawatan dan Pemulihan Psikoterapi</h1>
+            <p style="font-size: 1.5em; text-align: center;">Satu Persembahan Interaktif</p>
+        </div>
+
+        <!-- Slide 2: Introduction -->
+        <div class="slide" id="slide2">
+            <h2>Apakah Psikoterapi?</h2>
+            <p>Psikoterapi, atau "terapi perbualan", adalah satu set teknik yang bertujuan untuk membantu individu mengatasi masalah emosi, pemikiran, dan tingkah laku.</p>
+            <ul>
+                <li>Ia melibatkan interaksi antara seorang ahli terapi terlatih dengan klien.</li>
+                <li>Matlamatnya adalah untuk meningkatkan kesejahteraan mental dan mengurangkan simptom yang mengganggu.</li>
+                <li>Terdapat pelbagai pendekatan atau "mazhab" dalam psikoterapi.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 3: Overview -->
+        <div class="slide" id="slide3">
+            <h2>5 Pendekatan Utama Psikoterapi</h2>
+            <p style="text-align:center;">Kita akan meneroka lima pendekatan utama dalam rawatan psikoterapi:</p>
+            <div class="interactive-grid">
+                <div class="grid-item"><h3>1. Psikodinamik</h3></div>
+                <div class="grid-item"><h3>2. Kemanusiaan</h3></div>
+                <div class="grid-item"><h3>3. Tingkah Laku</h3></div>
+                <div class="grid-item"><h3>4. Kognitif Tingkah Laku</h3></div>
+                <div class="grid-item"><h3>5. Psikososial & Pemulihan</h3></div>
+            </div>
+        </div>
+
+        <!-- Section 1: Psychodynamic -->
+        <div class="slide" id="slide4">
+            <h2>1. Teknik Terapi Psikodinamik</h2>
+            <p>Berasal dari kerja Sigmund Freud, terapi ini memberi tumpuan kepada bagaimana pengalaman masa lalu dan konflik tidak sedar mempengaruhi tingkah laku semasa.</p>
+            <ul>
+                <li><strong>Matlamat Utama:</strong> Untuk membawa konflik yang terpendam ke tahap sedar (membawa kepada celik akal atau <em>insight</em>).</li>
+                <li>Ahli terapi memainkan peranan sebagai pakar yang mentafsir.</li>
+            </ul>
+        </div>
+        <div class="slide" id="slide5">
+            <h2>Teknik Utama Psikodinamik</h2>
+            <ul>
+                <li><strong>Perkaitan Bebas (Free Association):</strong> Klien digalakkan untuk meluahkan apa sahaja yang terlintas di fikiran tanpa tapisan.</li>
+                <li><strong>Analisis Mimpi:</strong> Mimpi dilihat sebagai "jalan diraja ke minda tidak sedar". Ahli terapi membantu mentafsir simbol-simbol dalam mimpi.</li>
+                <li><strong>Analisis Pindahan (Transference):</strong> Klien mungkin memindahkan perasaan terhadap individu penting dari masa lalunya (cth: ibu bapa) kepada ahli terapi.</li>
+            </ul>
+        </div>
+
+        <!-- Section 2: Humanistic -->
+        <div class="slide" id="slide6">
+            <h2>2. Teknik Terapi Kemanusiaan</h2>
+            <p>Pendekatan ini menekankan potensi individu untuk berkembang, kebebasan memilih, dan kesedaran kendiri.</p>
+            <ul>
+                <li><strong>Tokoh Utama:</strong> Carl Rogers dan Abraham Maslow.</li>
+                <li><strong>Matlamat Utama:</strong> Membantu klien mencapai penerimaan kendiri dan merealisasikan potensi penuh mereka (penyempurnaan kendiri).</li>
+            </ul>
+        </div>
+        <div class="slide" id="slide7">
+            <h2>Teknik Utama Kemanusiaan</h2>
+            <p>Teknik terasnya adalah <strong>Terapi Berpusatkan Klien</strong> oleh Carl Rogers, yang memerlukan ahli terapi untuk menyediakan persekitaran yang menyokong melalui:</p>
+            <ul>
+                <li><strong>Empati:</strong> Keupayaan untuk memahami dan berkongsi perasaan klien.</li>
+                <li><strong>Penerimaan Positif Tanpa Syarat:</strong> Menerima dan menghormati klien seadanya tanpa menghakimi.</li>
+                <li><strong>Keikhlasan (Genuineness):</strong> Ahli terapi bersikap jujur dan telus.</li>
+            </ul>
+        </div>
+
+        <!-- Section 3: Behavior -->
+        <div class="slide" id="slide8">
+            <h2>3. Teknik Terapi Tingkah Laku</h2>
+            <p>Terapi ini berfokus pada mengubah tingkah laku yang tidak diingini atau maladaptif melalui prinsip-prinsip pembelajaran.</p>
+            <ul>
+                <li>Ia tidak mengambil kira proses mental dalaman, sebaliknya menumpukan pada tingkah laku yang boleh diperhatikan.</li>
+                <li><strong>Matlamat Utama:</strong> Menggantikan tingkah laku bermasalah dengan tingkah laku yang lebih sihat dan adaptif.</li>
+            </ul>
+        </div>
+        <div class="slide" id="slide9">
+            <h2>Teknik Utama Tingkah Laku</h2>
+            <ul>
+                <li><strong>Penyahpekaan Sistematik (Systematic Desensitization):</strong> Digunakan untuk fobia. Klien diajar teknik relaksasi dan didedahkan secara beransur-ansur kepada objek atau situasi yang ditakuti.</li>
+                <li><strong>Ekonomi Token (Token Economy):</strong> Digunakan dalam seting institusi. Klien diberi "token" (seperti mata ganjaran) untuk tingkah laku yang diingini, yang boleh ditukar dengan ganjaran sebenar.</li>
+            </ul>
+        </div>
+
+        <!-- Section 4: CBT -->
+        <div class="slide" id="slide10">
+            <h2>4. Teknik Kognitif Tingkah Laku (CBT)</h2>
+            <p>CBT adalah salah satu bentuk terapi yang paling popular dan berkesan pada masa kini.</p>
+            <p>Ia berdasarkan idea bahawa cara kita berfikir (kognisi) mempengaruhi perasaan dan tingkah laku kita.</p>
+            <ul>
+                <li><strong>Matlamat Utama:</strong> Mengenal pasti dan mengubah corak pemikiran negatif atau tidak rasional (herotan kognitif) dan tingkah laku yang berkaitan.</li>
+            </ul>
+        </div>
+        <div class="slide" id="slide11">
+            <h2>Teknik Utama CBT</h2>
+            <ul>
+                <li><strong>Penyusunan Semula Kognitif:</strong> Klien belajar untuk mengenal pasti pemikiran automatik yang negatif (cth: "Saya selalu gagal") dan mencabarnya dengan mencari bukti yang menyokong atau menentangnya.</li>
+                <li><strong>Eksperimen Tingkah Laku:</strong> Klien digalakkan untuk menguji kepercayaan negatif mereka dalam kehidupan sebenar.</li>
+                <li><strong>Kerja Rumah:</strong> Latihan dan tugasan diberikan untuk diamalkan di antara sesi.</li>
+            </ul>
+        </div>
+
+        <!-- Section 5: Psychosocial -->
+        <div class="slide" id="slide12">
+            <h2>5. Pendekatan Psikososial dan Pemulihan</h2>
+            <p>Pendekatan ini memberi tumpuan kepada meningkatkan fungsi individu dalam komuniti dan meningkatkan kualiti hidup mereka, terutamanya bagi mereka yang mengalami penyakit mental yang serius dan kronik.</p>
+            <ul>
+                <li><strong>Matlamat Utama:</strong> Bukan sekadar mengurangkan simptom, tetapi membantu individu hidup dengan bermakna dan produktif.</li>
+            </ul>
+        </div>
+        <div class="slide" id="slide13">
+            <h2>Teknik Utama Psikososial & Pemulihan</h2>
+            <ul>
+                <li><strong>Latihan Kemahiran Sosial:</strong> Mengajar cara berkomunikasi dan berinteraksi dengan berkesan.</li>
+                <li><strong>Pemulihan Vokasional:</strong> Bantuan dalam mencari dan mengekalkan pekerjaan.</li>
+                <li><strong>Pengurusan Kes:</strong> Menyelaras pelbagai perkhidmatan (perumahan, perubatan, kewangan) untuk klien.</li>
+                <li><strong>Pendidikan Keluarga:</strong> Melibatkan keluarga dalam proses pemulihan.</li>
+            </ul>
+        </div>
+        <div class="slide" id="slide14">
+            <h2>Perbandingan Ringkas</h2>
+            <div class="interactive-grid">
+                <div class="grid-item"><h3>Psikodinamik</h3><p>Fokus pada masa lalu & alam tidak sedar.</p></div>
+                <div class="grid-item"><h3>Kemanusiaan</h3><p>Fokus pada masa kini & potensi diri.</p></div>
+                <div class="grid-item"><h3>Tingkah Laku</h3><p>Fokus pada mengubah perbuatan.</p></div>
+                <div class="grid-item"><h3>CBT</h3><p>Fokus pada mengubah pemikiran & perbuatan.</p></div>
+            </div>
+        </div>
+        <div class="slide" id="slide15">
+            <h2>Rumusan</h2>
+            <p>Setiap pendekatan psikoterapi menawarkan perspektif dan set teknik yang unik.</p>
+            <p>Pilihan terapi yang terbaik sering bergantung pada masalah spesifik klien, personaliti mereka, dan matlamat terapi.</p>
+            <p>Ramai ahli terapi moden menggunakan pendekatan eklektik, iaitu menggabungkan teknik daripada pelbagai mazhab untuk disesuaikan dengan keperluan klien.</p>
+        </div>
+
+        <!-- Quiz -->
+        <div class="slide" id="slide16">
+            <h2>Kuiz 1/5</h2>
+            <p style="text-align:center;">Terapi yang memberi tumpuan kepada konflik tidak sedar dan pengalaman zaman kanak-kanak ialah...</p>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q1')">A. Terapi Psikodinamik</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q1')">B. Terapi Tingkah Laku</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q1')">C. Terapi Kemanusiaan</div>
+            </div>
+            <p class="quiz-feedback" id="q1-feedback"></p>
+        </div>
+        <div class="slide" id="slide17">
+            <h2>Kuiz 2/5</h2>
+            <p style="text-align:center;">Seorang ahli terapi yang cuba mewujudkan persekitaran yang penuh empati dan penerimaan tanpa syarat sedang mengamalkan teknik daripada...</p>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q2')">A. Terapi Kognitif Tingkah Laku</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q2')">B. Terapi Psikodinamik</div>
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q2')">C. Terapi Kemanusiaan</div>
+            </div>
+            <p class="quiz-feedback" id="q2-feedback"></p>
+        </div>
+        <div class="slide" id="slide18">
+            <h2>Kuiz 3/5</h2>
+            <p style="text-align:center;">Penyahpekaan Sistematik (Systematic Desensitization) adalah teknik utama dalam...</p>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q3')">A. Terapi Psikososial</div>
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q3')">B. Terapi Tingkah Laku</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q3')">C. Terapi Psikodinamik</div>
+            </div>
+            <p class="quiz-feedback" id="q3-feedback"></p>
+        </div>
+        <div class="slide" id="slide19">
+            <h2>Kuiz 4/5</h2>
+            <p style="text-align:center;">Mengenal pasti dan mencabar "pemikiran automatik yang negatif" adalah teras kepada...</p>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q4')">A. Terapi Kognitif Tingkah Laku (CBT)</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q4')">B. Terapi Kemanusiaan</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q4')">C. Terapi Tingkah Laku</div>
+            </div>
+            <p class="quiz-feedback" id="q4-feedback"></p>
+        </div>
+        <div class="slide" id="slide20">
+            <h2>Kuiz 5/5</h2>
+            <p style="text-align:center;">Membantu klien mencari pekerjaan dan belajar kemahiran sosial adalah fokus utama...</p>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q5')">A. Terapi Psikodinamik</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q5')">B. Terapi Kemanusiaan</div>
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q5')">C. Pendekatan Psikososial dan Pemulihan</div>
+            </div>
+            <p class="quiz-feedback" id="q5-feedback"></p>
+            <p style="margin-top:20px; font-size:1.5em; color: #005A9C; visibility: hidden;" id="thank-you-message">Pembentangan Selesai. Terima Kasih!</p>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="nav-controls">
+            <button class="nav-btn" id="prevBtn">Sebelumnya</button>
+            <button class="nav-btn" id="nextBtn">Seterusnya</button>
+        </div>
+        <div id="slide-counter"></div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const slideCounter = document.getElementById('slide-counter');
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            currentSlide = index;
+            updateCounter();
+        }
+
+        function updateCounter() {
+            slideCounter.textContent = `Slaid ${currentSlide + 1} / ${totalSlides}`;
+        }
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            if (currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            }
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        });
+        
+        function checkAnswer(optionElement, isCorrect, quizId) {
+            const feedbackEl = document.getElementById(`${quizId}-feedback`);
+            const options = optionElement.parentElement.querySelectorAll('.quiz-option');
+
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+
+            if (isCorrect) {
+                optionElement.classList.add('correct');
+                feedbackEl.textContent = 'Betul! Jawapan yang tepat.';
+                feedbackEl.style.color = '#155724';
+            } else {
+                optionElement.classList.add('incorrect');
+                feedbackEl.textContent = 'Salah. Jawapan yang betul telah ditandakan.';
+                feedbackEl.style.color = '#721c24';
+                
+                options.forEach(opt => {
+                    const clickAttr = opt.getAttribute('onclick');
+                    if (clickAttr && clickAttr.includes('true')) {
+                        opt.classList.add('correct');
+                    }
+                });
+            }
+
+            if (quizId === 'q5') {
+                document.getElementById('thank-you-message').style.visibility = 'visible';
+            }
+        }
+
+        // Initial setup
+        showSlide(0);
+
+    </script>
+</body>
+</html>

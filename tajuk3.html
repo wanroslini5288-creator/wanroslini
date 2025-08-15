@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaedah Penentuan Tingkah Laku Bilazim</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #presentation-container {
+            width: 900px;
+            height: 600px;
+            position: relative;
+            background-color: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease-in-out, visibility 0.6s;
+            padding: 40px 60px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: #fff;
+        }
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .slide h1, .slide h2 {
+            color: #005A9C;
+            margin-bottom: 20px;
+        }
+        .slide h1 { font-size: 2.8em; }
+        .slide h2 { font-size: 2.2em; }
+        .slide p, .slide li {
+            font-size: 1.15em;
+            line-height: 1.6;
+            text-align: left;
+            max-width: 85%;
+        }
+        .slide ul { list-style-type: '✔  '; padding-left: 30px; }
+
+        /* Navigation */
+        .nav-controls {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .nav-btn {
+            background-color: #0078D4;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .nav-btn:hover { background-color: #005A9C; }
+        #slide-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 1em;
+            color: #666;
+        }
+
+        /* Interactive Elements */
+        .interactive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .grid-item {
+            background-color: #e9f5ff;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #0078D4;
+            cursor: default;
+            font-size: 0.9em;
+        }
+        .grid-item h3 { margin-top: 0; color: #005A9C; }
+        
+        /* Specific Slide Styles */
+        #slide1 { background: linear-gradient(135deg, #0078D4, #005A9C); color: white;}
+        #slide1 h1, #slide1 p { color: white; }
+
+        /* Quiz Styles */
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 80%;
+            margin-top: 20px;
+        }
+        .quiz-option {
+            background-color: #e9f5ff;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #0078D4;
+            cursor: pointer;
+            transition: background-color 0.3s, border-color 0.3s;
+            text-align: left;
+        }
+        .quiz-option:hover {
+            background-color: #cce5ff;
+        }
+        .quiz-option.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        .quiz-option.incorrect {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        .quiz-feedback {
+            font-size: 1.2em;
+            min-height: 25px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="presentation-container">
+
+        <!-- Slide 1: Title -->
+        <div class="slide active" id="slide1">
+            <h1>Kaedah Penentuan Tingkah Laku Bilazim</h1>
+            <p style="font-size: 1.5em; text-align: center;">Satu Persembahan Interaktif</p>
+            <p style="margin-top: 40px; font-size: 1.2em; text-align:center;">Disediakan oleh:<br><strong>Dr WAN ROSLINI BT MAT RASIK</strong></p>
+        </div>
+
+        <!-- Slide 2: Introduction -->
+        <div class="slide" id="slide2">
+            <h2>Mengapa Perlu Ditentukan?</h2>
+            <p>Menentukan sama ada sesuatu tingkah laku itu 'normal' atau 'bilazim' adalah langkah pertama yang kritikal dalam bidang psikologi klinikal.</p>
+            <ul>
+                <li>Ia membantu dalam proses diagnosis yang tepat.</li>
+                <li>Ia menjadi asas untuk merangka pelan rawatan yang sesuai.</li>
+                <li>Ia membolehkan penyelidik mengkaji punca dan rawatan gangguan mental secara sistematik.</li>
+            </ul>
+            <p>Pelbagai pendekatan telah dibangunkan untuk membantu profesional membuat penentuan ini.</p>
+        </div>
+
+        <!-- Slide 3: Overview -->
+        <div class="slide" id="slide3">
+            <h2>8 Pendekatan Utama</h2>
+            <p style="text-align:center;">Berikut adalah kaedah-kaedah yang akan kita bincangkan:</p>
+            <div class="interactive-grid">
+                <div class="grid-item"><h3>1. Undang-undang</h3></div>
+                <div class="grid-item"><h3>2. Utopia</h3></div>
+                <div class="grid-item"><h3>3. Norma Sosial</h3></div>
+                <div class="grid-item"><h3>4. Penyesuaian</h3></div>
+                <div class="grid-item"><h3>5. Statistik</h3></div>
+                <div class="grid-item"><h3>6. Psikopatologi</h3></div>
+                <div class="grid-item"><h3>7. Anteseden-Tingkah Laku-Kesan</h3></div>
+                <div class="grid-item"><h3>8. Pemerhatian</h3></div>
+            </div>
+        </div>
+
+        <!-- Section 1: Undang-undang -->
+        <div class="slide" id="slide4">
+            <h2>1. Pendekatan Undang-undang</h2>
+            <p>Pendekatan ini mentakrifkan tingkah laku bilazim berdasarkan undang-undang sesebuah negara.</p>
+            <ul>
+                <li><strong>Definisi:</strong> Sesuatu tingkah laku dianggap bilazim jika ia melanggar undang-undang jenayah.</li>
+                <li><strong>Konsep Utama:</strong> Kewarasan (Sanity). Seseorang dianggap tidak siuman (insane) jika semasa melakukan jenayah, mereka tidak dapat membezakan antara betul dan salah akibat penyakit mental.</li>
+            </ul>
+        </div>
+        <div class="slide" id="slide5">
+            <h2>Undang-undang: Kelebihan & Kelemahan</h2>
+            <ul>
+                <li><strong>Kelebihan:</strong> Definisi yang jelas dan formal. Mempunyai akibat yang nyata di sisi undang-undang.</li>
+                <li><strong>Kelemahan:</strong>
+                    <ul>
+                        <li>Tidak semua tingkah laku yang bilazim dari segi psikologi adalah haram (contoh: kemurungan, keresahan).</li>
+                        <li>Undang-undang berbeza antara negara dan boleh berubah mengikut masa.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Section 2: Utopia -->
+        <div class="slide" id="slide6">
+            <h2>2. Pendekatan Utopia</h2>
+            <p>Pendekatan ini membandingkan tingkah laku individu dengan satu standard "ideal" atau "sempurna" bagi fungsi mental.</p>
+            <ul>
+                <li><strong>Definisi:</strong> Tingkah laku bilazim adalah kegagalan untuk mencapai potensi optimum atau kesempurnaan kendiri (self-actualization).</li>
+                <li><strong>Contoh:</strong> Menurut Maslow, individu yang sihat secara psikologi berusaha mencapai tahap tertinggi dalam hierarki keperluan.</li>
+            </ul>
+        </div>
+        <div class="slide" id="slide7">
+            <h2>Utopia: Kelebihan & Kelemahan</h2>
+            <ul>
+                <li><strong>Kelebihan:</strong> Menekankan pertumbuhan dan potensi positif manusia, bukan hanya pada penyakit.</li>
+                <li><strong>Kelemahan:</strong>
+                    <ul>
+                        <li>Konsep "ideal" atau "utopia" adalah sangat subjektif dan sukar diukur secara objektif.</li>
+                        <li>Standard yang tidak realistik boleh menyebabkan lebih ramai orang dilabel sebagai "bilazim".</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Section 3: Norma Sosial -->
+        <div class="slide" id="slide8">
+            <h2>3. Pendekatan Norma Sosial</h2>
+            <p>Pendekatan ini menilai tingkah laku berdasarkan kepatuhannya kepada peraturan tidak bertulis dalam sesebuah masyarakat.</p>
+            <ul>
+                <li><strong>Definisi:</strong> Tingkah laku dianggap bilazim jika ia menyimpang secara signifikan daripada norma sosial, tradisi, dan jangkaan budaya.</li>
+                <li><strong>Contoh:</strong> Berpakaian menjolok mata di majlis pengebumian dianggap tidak normal dalam kebanyakan budaya.</li>
+            </ul>
+        </div>
+        <div class="slide" id="slide9">
+            <h2>Norma Sosial: Kelebihan & Kelemahan</h2>
+            <ul>
+                <li><strong>Kelebihan:</strong> Mengambil kira konteks budaya yang penting dalam mentakrifkan tingkah laku.</li>
+                <li><strong>Kelemahan:</strong>
+                    <ul>
+                        <li>Relativisme budaya: Apa yang normal dalam satu budaya mungkin bilazim dalam budaya lain.</li>
+                        <li>Boleh digunakan untuk menindas golongan minoriti atau individu yang tidak konvensional.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Section 4: Penyesuaian -->
+        <div class="slide" id="slide10">
+            <h2>4. Pendekatan Penyesuaian</h2>
+            <p>Fokus pendekatan ini adalah pada kesan tingkah laku terhadap keupayaan individu untuk berfungsi dalam kehidupan.</p>
+            <ul>
+                <li><strong>Definisi:</strong> Tingkah laku adalah bilazim jika ia bersifat maladaptif, iaitu ia menghalang individu daripada menyesuaikan diri dengan tuntutan hidup, mencapai matlamat, atau menjaga kesejahteraan diri.</li>
+                <li><strong>Contoh:</strong> Penyalahgunaan dadah yang menyebabkan seseorang kehilangan pekerjaan dan merosakkan hubungan keluarga.</li>
+            </ul>
+        </div>
+        <div class="slide" id="slide11">
+            <h2>Penyesuaian: Kelebihan & Kelemahan</h2>
+            <ul>
+                <li><strong>Kelebihan:</strong> Praktikal dan memberi tumpuan kepada kesan dunia sebenar tingkah laku tersebut terhadap individu dan orang sekeliling.</li>
+                <li><strong>Kelemahan:</strong>
+                    <ul>
+                        <li>Sesetengah tingkah laku (cth: protes) mungkin nampak maladaptif tetapi penting untuk perubahan sosial.</li>
+                        <li>Penyesuaian kepada persekitaran yang tidak sihat tidak semestinya satu perkara yang baik.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Section 5: Statistik -->
+        <div class="slide" id="slide12">
+            <h2>5. Pendekatan Statistik</h2>
+            <p>Pendekatan ini menggunakan konsep kelaziman statistik untuk menentukan tingkah laku bilazim.</p>
+            <ul>
+                <li><strong>Definisi:</strong> Tingkah laku dianggap bilazim jika ia jarang berlaku secara statistik dalam populasi umum.</li>
+                <li><strong>Konsep Utama:</strong> Lengkung Taburan Normal. Tingkah laku yang jatuh di hujung ekstrem lengkung dianggap bilazim.</li>
+            </ul>
+        </div>
+        <div class="slide" id="slide13">
+            <h2>Statistik: Kelebihan & Kelemahan</h2>
+            <ul>
+                <li><strong>Kelebihan:</strong> Menyediakan titik potong (cut-off point) yang objektif dan kuantitatif.</li>
+                <li><strong>Kelemahan:</strong>
+                    <ul>
+                        <li>Tidak membezakan antara penyelewengan yang positif (cth: tahap genius) dan negatif.</li>
+                        <li>Tidak semua tingkah laku yang lazim (cth: demam selesema) adalah sihat atau diingini.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Section 6: Psikopatologi -->
+        <div class="slide" id="slide14">
+            <h2>6. Pendekatan Psikopatologi</h2>
+            <p>Ini adalah model perubatan yang melihat tingkah laku bilazim sebagai manifestasi penyakit mental.</p>
+            <ul>
+                <li><strong>Definisi:</strong> Tingkah laku bilazim adalah simptom kepada satu gangguan psikologi yang boleh didiagnosis, sama seperti demam adalah simptom kepada jangkitan.</li>
+                <li><strong>Alat Utama:</strong> Manual Diagnostik dan Statistik Gangguan Mental (DSM-5) dan Klasifikasi Penyakit Antarabangsa (ICD-11).</li>
+            </ul>
+        </div>
+        <div class="slide" id="slide15">
+            <h2>Psikopatologi: Kelebihan & Kelemahan</h2>
+            <ul>
+                <li><strong>Kelebihan:</strong> Menyediakan bahasa yang standard untuk profesional, memudahkan penyelidikan dan rawatan.</li>
+                <li><strong>Kelemahan:</strong>
+                    <ul>
+                        <li>Risiko pelabelan (stigma) yang boleh memberi kesan negatif kepada individu.</li>
+                        <li>Mungkin terlalu menumpukan pada faktor biologi dan mengabaikan pengaruh sosial dan psikologi.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Section 7: ABC -->
+        <div class="slide" id="slide16">
+            <h2>7. Pendekatan Anteseden-Tingkah Laku-Kesan (ABC)</h2>
+            <p>Pendekatan behavioris ini menganalisis tingkah laku dengan melihat apa yang berlaku sebelum dan selepasnya.</p>
+            <ul>
+                <li><strong>A (Antecedent):</strong> Peristiwa atau rangsangan yang mendahului tingkah laku. (Pencetus)</li>
+                <li><strong>B (Behavior):</strong> Tingkah laku yang diperhatikan.</li>
+                <li><strong>C (Consequence):</strong> Kesan atau akibat yang menyusuli tingkah laku, yang menentukan sama ada ia akan berulang.</li>
+            </ul>
+        </div>
+        <div class="slide" id="slide17">
+            <h2>ABC: Contoh & Aplikasi</h2>
+            <p><strong>Contoh:</strong></p>
+            <ul>
+                <li><strong>A:</strong> Kanak-kanak diminta mengemas bilik.</li>
+                <li><strong>B:</strong> Kanak-kanak mengamuk dan menjerit.</li>
+                <li><strong>C:</strong> Ibu bapa mengalah dan mengemas bilik untuknya. (Ini meneguhkan tingkah laku mengamuk).</li>
+            </ul>
+            <p>Pendekatan ini sangat berguna dalam terapi tingkah laku untuk mengubah corak yang tidak diingini.</p>
+        </div>
+
+        <!-- Section 8: Pemerhatian -->
+        <div class="slide" id="slide18">
+            <h2>8. Pemerhatian</h2>
+            <p>Kaedah ini melibatkan pemerhatian dan perekodan tingkah laku secara sistematik.</p>
+            <ul>
+                <li><strong>Pemerhatian Naturalistik:</strong> Memerhati tingkah laku dalam persekitaran semula jadi tanpa sebarang campur tangan.</li>
+                <li><strong>Pemerhatian Terkawal:</strong> Memerhati tingkah laku dalam persekitaran makmal yang distrukturkan.</li>
+            </ul>
+        </div>
+        <div class="slide" id="slide19">
+            <h2>Pemerhatian: Kelebihan & Kelemahan</h2>
+            <ul>
+                <li><strong>Kelebihan:</strong> Memberi data langsung tentang tingkah laku sebenar, bukan laporan kendiri.</li>
+                <li><strong>Kelemahan:</strong>
+                    <ul>
+                        <li><strong>Kesan Pemerhati (Hawthorne Effect):</strong> Individu mungkin mengubah tingkah laku mereka kerana tahu sedang diperhatikan.</li>
+                        <li>Memerlukan masa yang lama dan mungkin bersifat subjektif.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Slide 20: Summary -->
+        <div class="slide" id="slide20">
+            <h2>Rumusan</h2>
+            <p>Tiada satu pun pendekatan yang sempurna. Setiap satunya mempunyai kekuatan dan kelemahan tersendiri.</p>
+            <p>Dalam amalan klinikal, profesional kesihatan mental sering menggabungkan beberapa pendekatan untuk mendapatkan gambaran yang paling komprehensif tentang seseorang individu.</p>
+            <p>Pemahaman pelbagai kaedah ini membolehkan penilaian yang lebih holistik dan tidak berat sebelah.</p>
+        </div>
+
+        <!-- Slide 21: Quiz 1 -->
+        <div class="slide" id="slide21">
+            <h2>Kuiz 1/5</h2>
+            <p style="text-align:center;">Pendekatan yang mentakrifkan tingkah laku bilazim sebagai perbuatan yang melanggar undang-undang ialah...</p>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q1')">A. Pendekatan Undang-undang</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q1')">B. Pendekatan Norma Sosial</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q1')">C. Pendekatan Statistik</div>
+            </div>
+            <p class="quiz-feedback" id="q1-feedback"></p>
+        </div>
+
+        <!-- Slide 22: Quiz 2 -->
+        <div class="slide" id="slide22">
+            <h2>Kuiz 2/5</h2>
+            <p style="text-align:center;">Seorang ahli psikologi membuat kesimpulan bahawa tingkah laku kemurungan Ali adalah maladaptif kerana ia menyebabkannya dibuang kerja. Pendekatan manakah yang digunakan?</p>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q2')">A. Pendekatan Psikopatologi</div>
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q2')">B. Pendekatan Penyesuaian</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q2')">C. Pendekatan Utopia</div>
+            </div>
+            <p class="quiz-feedback" id="q2-feedback"></p>
+        </div>
+
+        <!-- Slide 23: Quiz 3 -->
+        <div class="slide" id="slide23">
+            <h2>Kuiz 3/5</h2>
+            <p style="text-align:center;">Kelemahan utama pendekatan ini ialah ia tidak dapat membezakan antara tingkah laku yang jarang tetapi positif (seperti IQ genius) dengan yang negatif.</p>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q3')">A. Pendekatan Norma Sosial</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q3')">B. Pendekatan Undang-undang</div>
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q3')">C. Pendekatan Statistik</div>
+            </div>
+            <p class="quiz-feedback" id="q3-feedback"></p>
+        </div>
+
+        <!-- Slide 24: Quiz 4 -->
+        <div class="slide" id="slide24">
+            <h2>Kuiz 4/5</h2>
+            <p style="text-align:center;">Model "Anteseden -> Tingkah Laku -> Kesan" adalah teras kepada pendekatan...</p>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q4')">A. Behavioris / Tingkah Laku</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q4')">B. Psikopatologi</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q4')">C. Humanistik</div>
+            </div>
+            <p class="quiz-feedback" id="q4-feedback"></p>
+        </div>
+
+        <!-- Slide 25: Quiz 5 -->
+        <div class="slide" id="slide25">
+            <h2>Kuiz 5/5</h2>
+            <p style="text-align:center;">Menggunakan DSM-5 untuk mendiagnosis seseorang dengan Gangguan Keresahan Umum (GAD) adalah contoh pendekatan...</p>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q5')">A. Penyesuaian</div>
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q5')">B. Psikopatologi</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q5')">C. Pemerhatian</div>
+            </div>
+            <p class="quiz-feedback" id="q5-feedback"></p>
+            <p style="margin-top:20px; font-size:1.5em; color: #005A9C; visibility: hidden;" id="thank-you-message">Pembentangan Selesai. Terima Kasih!</p>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="nav-controls">
+            <button class="nav-btn" id="prevBtn">Sebelumnya</button>
+            <button class="nav-btn" id="nextBtn">Seterusnya</button>
+        </div>
+        <div id="slide-counter"></div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const slideCounter = document.getElementById('slide-counter');
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            currentSlide = index;
+            updateCounter();
+        }
+
+        function updateCounter() {
+            slideCounter.textContent = `Slaid ${currentSlide + 1} / ${totalSlides}`;
+        }
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            if (currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            }
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        });
+        
+        function checkAnswer(optionElement, isCorrect, quizId) {
+            const feedbackEl = document.getElementById(`${quizId}-feedback`);
+            const options = optionElement.parentElement.querySelectorAll('.quiz-option');
+
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+
+            if (isCorrect) {
+                optionElement.classList.add('correct');
+                feedbackEl.textContent = 'Betul! Jawapan yang tepat.';
+                feedbackEl.style.color = '#155724';
+            } else {
+                optionElement.classList.add('incorrect');
+                feedbackEl.textContent = 'Salah. Sila cuba lagi.';
+                feedbackEl.style.color = '#721c24';
+                
+                // Highlight the correct answer
+                options.forEach(opt => {
+                    // A bit of a trick to find the correct one without storing it globally
+                    const clickAttr = opt.getAttribute('onclick');
+                    if (clickAttr && clickAttr.includes('true')) {
+                        opt.classList.add('correct');
+                    }
+                });
+            }
+
+            // Show thank you message on the last quiz
+            if (quizId === 'q5') {
+                document.getElementById('thank-you-message').style.visibility = 'visible';
+            }
+        }
+
+        // Initial setup
+        showSlide(0);
+
+    </script>
+</body>
+</html>

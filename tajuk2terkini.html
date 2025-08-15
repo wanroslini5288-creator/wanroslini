@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punca Tingkah Laku Bilazim</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #presentation-container {
+            width: 900px;
+            height: 600px;
+            position: relative;
+            background-color: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease-in-out, visibility 0.6s;
+            padding: 40px 60px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: #fff;
+        }
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .slide h1, .slide h2 {
+            color: #005A9C;
+            margin-bottom: 20px;
+        }
+        .slide h1 { font-size: 3em; }
+        .slide h2 { font-size: 2.2em; }
+        .slide p, .slide li {
+            font-size: 1.2em;
+            line-height: 1.6;
+            text-align: left;
+            max-width: 80%;
+        }
+        .slide ul { list-style-type: '✔  '; padding-left: 30px; }
+
+        /* Navigation */
+        .nav-controls {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .nav-btn {
+            background-color: #0078D4;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .nav-btn:hover { background-color: #005A9C; }
+        #slide-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 1em;
+            color: #666;
+        }
+
+        /* Interactive Elements */
+        .interactive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .grid-item {
+            background-color: #e9f5ff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #0078D4;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .grid-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 30px;
+            border: 1px solid #888;
+            width: 60%;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Specific Slide Styles */
+        #slide1 { background: linear-gradient(135deg, #0078D4, #005A9C); color: white;}
+        #slide1 h1, #slide1 p { color: white; }
+
+        .maslow-pyramid { display: flex; flex-direction: column; width: 80%; }
+        .maslow-level {
+            background-color: #f0f0f0;
+            margin-bottom: 5px;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .maslow-level:hover { background-color: #cce5ff; }
+        #maslow-level-5 { background-color: #ffc107; }
+        #maslow-level-4 { background-color: #28a745; }
+        #maslow-level-3 { background-color: #17a2b8; }
+        #maslow-level-2 { background-color: #007bff; }
+        #maslow-level-1 { background-color: #6c757d; }
+
+        /* Quiz Styles */
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 80%;
+            margin-top: 20px;
+        }
+        .quiz-option {
+            background-color: #e9f5ff;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #0078D4;
+            cursor: pointer;
+            transition: background-color 0.3s, border-color 0.3s;
+            text-align: left;
+        }
+        .quiz-option:hover {
+            background-color: #cce5ff;
+        }
+        .quiz-option.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        .quiz-option.incorrect {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        #quiz-feedback {
+            font-size: 1.2em;
+            min-height: 25px; /* Reserve space to prevent layout shift */
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="presentation-container">
+
+        <!-- Slide 1: Title -->
+        <div class="slide active" id="slide1">
+            <h1>Punca Tingkah Laku Bilazim</h1>
+            <p style="font-size: 1.5em; text-align: center;">Satu Persembahan Interaktif</p>
+            <p style="margin-top: 40px; font-size: 1.2em; text-align:center;">Disediakan oleh:<br><strong>Dr WAN ROSLINI BT MAT RASIK</strong></p>
+        </div>
+
+        <!-- Slide 2: Introduction -->
+        <div class="slide" id="slide2">
+            <h2>Apakah Tingkah Laku Bilazim?</h2>
+            <p>Tingkah laku bilazim merujuk kepada corak pemikiran, perasaan, atau perbuatan yang dianggap menyimpang (deviant), mendatangkan tekanan (distressful), dan tidak berfungsi (dysfunctional) dalam konteks budaya seseorang.</p>
+            <p>Terdapat pelbagai perspektif untuk memahami puncanya.</p>
+        </div>
+
+        <!-- Slide 3: Overview of Causes -->
+        <div class="slide" id="slide3">
+            <h2>5 Punca Utama Yang Akan Dibincangkan</h2>
+            <div class="interactive-grid">
+                <div class="grid-item"><h3>1. Konflik Dalaman</h3><p>Konflik dalam jiwa dari perspektif psikodinamik.</p></div>
+                <div class="grid-item"><h3>2. Kesilapan Pembelajaran</h3><p>Tingkah laku yang dipelajari melalui persekitaran.</p></div>
+                <div class="grid-item"><h3>3. Faktor Biologi</h3><p>Contoh: Sindrom Klinefelter dan pengaruh genetik.</p></div>
+                <div class="grid-item"><h3>4. Halangan Kendiri</h3><p>Gagasan dari perspektif humanistik.</p></div>
+                <div class="grid-item"><h3>5. Sifat Tidak Konvensional</h3><p>Peranan norma sosial dan budaya.</p></div>
+            </div>
+        </div>
+
+        <!-- Section 1: Konflik Dalam Jiwa -->
+        <div class="slide" id="slide4">
+            <h2>1. Kewujudan Konflik Dalam Jiwa Manusia</h2>
+            <p>Pandangan ini dipelopori oleh <strong>Sigmund Freud</strong> melalui <strong>Teori Psikodinamik</strong>.</p>
+            <ul>
+                <li>Tingkah laku bilazim berpunca daripada konflik yang tidak dapat diselesaikan dalam minda tidak sedar (unconscious mind).</li>
+                <li>Konflik ini sering kali berasal dari pengalaman zaman kanak-kanak.</li>
+            </ul>
+        </div>
+
+        <div class="slide" id="slide5">
+            <h2>Struktur Personaliti: Id, Ego, Superego</h2>
+            <p>Freud mencadangkan jiwa manusia terbahagi kepada tiga bahagian yang sering berkonflik:</p>
+            <div class="interactive-grid">
+                <div class="grid-item" onclick="showModal('modal-id')"><h3>Id (Naluri)</h3><p>Prinsip kenikmatan. Mementingkan kepuasan serta-merta. (Klik untuk info)</p></div>
+                <div class="grid-item" onclick="showModal('modal-superego')"><h3>Superego (Moraliti)</h3><p>Prinsip moral. Pegangan nilai dan moral yang ketat. (Klik untuk info)</p></div>
+                <div class="grid-item" onclick="showModal('modal-ego')"><h3>Ego (Realiti)</h3><p>Prinsip realiti. Pengimbang antara desakan Id dan tuntutan Superego. (Klik untuk info)</p></div>
+            </div>
+             <p style="margin-top: 20px;">Tingkah laku bilazim berlaku apabila <strong>Ego</strong> gagal mengimbangi kedua-duanya, menyebabkan keresahan (anxiety).</p>
+        </div>
+
+        <div class="slide" id="slide6">
+            <h2>Mekanisme Bela Diri (Defense Mechanisms)</h2>
+            <p>Apabila Ego terancam oleh keresahan, ia akan menggunakan Mekanisme Bela Diri untuk melindungi diri. Contohnya:</p>
+             <ul>
+                <li><strong>Represi:</strong> Menolak pemikiran atau memori yang menyakitkan ke minda tidak sedar.</li>
+                <li><strong>Penafian (Denial):</strong> Menafikan kewujudan sesuatu peristiwa atau perasaan yang pahit.</li>
+             </ul>
+            <p>Penggunaan mekanisme ini secara berlebihan boleh membawa kepada tingkah laku yang tidak sihat.</p>
+        </div>
+
+        <!-- Section 2: Kesilapan Pembelajaran -->
+        <div class="slide" id="slide7">
+            <h2>2. Kesilapan Tingkah Laku Akibat Proses Pembelajaran</h2>
+            <p>Perspektif ini (juga dikenali sebagai <strong>Behaviorisme</strong>) berpendapat semua tingkah laku, termasuk yang bilazim, adalah <strong>dipelajari</strong> dari persekitaran.</p>
+            <p>Tiga proses pembelajaran utama ialah:</p>
+            <ul>
+                <li>Pelaziman Klasik</li>
+                <li>Pelaziman Operan</li>
+                <li>Pembelajaran Melalui Pemerhatian</li>
+            </ul>
+        </div>
+
+        <div class="slide" id="slide8">
+             <h2>Pembelajaran Melalui Pelaziman Klasik</h2>
+            <p>Tingkah laku bilazim wujud akibat perkaitan antara dua rangsangan.</p>
+            <p><strong>Contoh: Fobia</strong></p>
+             <ol style="max-width: 80%;">
+                <li>Seorang kanak-kanak digigit anjing (Rangsangan Tidak Terlazim) yang menyebabkan rasa takut (Gerak Balas Tidak Terlazim).</li>
+                <li>Anjing (asalnya Rangsangan Neutral) kini dikaitkan dengan rasa takut.</li>
+                <li>Akhirnya, melihat anjing sahaja (Rangsangan Terlazim) sudah cukup untuk mencetuskan rasa takut (Gerak Balas Terlazim).</li>
+            </ol>
+        </div>
+
+        <div class="slide" id="slide9">
+            <h2>Pembelajaran Melalui Pelaziman Operan</h2>
+            <p>Tingkah laku dikawal oleh <strong>akibat</strong> (kesan) daripada tingkah laku itu sendiri.</p>
+             <ul>
+                <li><strong>Peneguhan (Reinforcement):</strong> Meningkatkan kebarangkalian tingkah laku berulang. Contoh: Gejala kemurungan mungkin mendapat lebih perhatian, yang secara tidak sengaja meneguhkan tingkah laku tersebut.</li>
+                <li><strong>Hukuman (Punishment):</strong> Mengurangkan kebarangkalian tingkah laku berulang.</li>
+            </ul>
+        </div>
+        
+        <div class="slide" id="slide10">
+            <h2>Pembelajaran Melalui Pemerhatian</h2>
+             <p>Teori oleh <strong>Albert Bandura</strong> ini menyatakan kita belajar dengan memerhati dan meniru tingkah laku orang lain (model).</p>
+             <p>Contohnya, seorang anak yang sering melihat ibu bapanya menyelesaikan masalah dengan cara yang agresif mungkin akan meniru tingkah laku tersebut apabila berhadapan dengan masalah.</p>
+        </div>
+
+        <!-- Section 3: Faktor Biologi -->
+        <div class="slide" id="slide11">
+            <h2>3. Faktor Biologi: Sindrom Klinefelter</h2>
+            <p>Perspektif biologi melihat punca tingkah laku dari sudut genetik, struktur otak, dan neurokimia.</p>
+            <p><strong>Sindrom Klinefelter</strong> adalah contoh keadaan genetik yang boleh menjadi faktor risiko.</p>
+        </div>
+
+        <div class="slide" id="slide12">
+            <h2>Apa itu Sindrom Klinefelter?</h2>
+             <ul>
+                <li>Keadaan genetik di mana lelaki dilahirkan dengan kromosom X tambahan (<strong>XXY</strong> berbanding <strong>XY</strong>).</li>
+                <li>Ia <strong>bukan penyebab langsung</strong> tingkah laku bilazim, tetapi meningkatkan risiko untuk beberapa cabaran.</li>
+                 <li>Cabaran ini termasuk kesukaran belajar, kemahiran sosial yang lemah, keresahan, dan kemurungan.</li>
+            </ul>
+             <p>Ini menunjukkan bagaimana faktor biologi boleh mempengaruhi kecenderungan seseorang terhadap masalah psikologi.</p>
+        </div>
+
+        <div class="slide" id="slide13">
+             <h2>Genetik dan Tingkah Laku</h2>
+             <p>Selain sindrom spesifik, banyak kajian menunjukkan warisan genetik boleh memberi <strong>predisposisi</strong> (kecenderungan) kepada seseorang untuk mengalami keadaan seperti:</p>
+             <ul>
+                 <li>Skizofrenia</li>
+                 <li>Kemurungan (Major Depression)</li>
+                 <li>Gangguan Bipolar</li>
+             </ul>
+             <p>Walau bagaimanapun, genetik sahaja tidak mencukupi. Faktor persekitaran sering kali menjadi pencetus kepada keadaan ini (Model Diatesis-Stres).</p>
+        </div>
+
+
+        <!-- Section 4: Halangan Kesempurnaan -->
+        <div class="slide" id="slide14">
+            <h2>4. Halangan Mencapai Kesempurnaan Kehidupan</h2>
+            <p>Ini adalah gagasan utama dari <strong>Perspektif Humanistik</strong>, yang dipelopori oleh Abraham Maslow dan Carl Rogers.</p>
+            <p>Pandangan ini percaya manusia secara semula jadi baik dan mempunyai desakan dalaman untuk mencapai potensi penuh mereka, satu proses yang dipanggil <strong>penyempurnaan kendiri (self-actualization)</strong>.</p>
+        </div>
+
+        <div class="slide" id="slide15">
+            <h2>Hierarki Keperluan Maslow</h2>
+            <p>Maslow mencadangkan kita perlu memenuhi keperluan asas terlebih dahulu sebelum boleh mencapai potensi penuh. Tingkah laku bilazim boleh berlaku jika keperluan ini terhalang. (Klik pada setiap tahap)</p>
+            <div class="maslow-pyramid" onclick="showModal('modal-maslow')">
+                <div class="maslow-level" id="maslow-level-5">Penyempurnaan Kendiri</div>
+                <div class="maslow-level" id="maslow-level-4">Penghargaan Kendiri</div>
+                <div class="maslow-level" id="maslow-level-3">Kasih Sayang & Kepunyaan</div>
+                <div class="maslow-level" id="maslow-level-2">Keselamatan</div>
+                <div class="maslow-level" id="maslow-level-1">Fisiologi</div>
+            </div>
+        </div>
+        
+        <div class="slide" id="slide16">
+            <h2>Konsep Diri & Penerimaan Tanpa Syarat</h2>
+            <p>Menurut <strong>Carl Rogers</strong>, masalah timbul apabila wujud jurang (incongruence) antara <strong>'diri sebenar'</strong> (siapa kita) dan <strong>'diri ideal'</strong> (siapa yang kita mahu jadi).</p>
+            <p>Jurang ini sering disebabkan oleh <strong>"penerimaan bersyarat"</strong> – apabila kita rasa hanya akan disayangi jika memenuhi harapan orang lain. Ini menghalang kita daripada menjadi diri sendiri yang sebenar.</p>
+        </div>
+
+        <!-- Section 5: Unconventional Behavior -->
+        <div class="slide" id="slide17">
+            <h2>5. Sifat Tidak Konvensional Dalam Tingkah Laku</h2>
+            <p>Apakah yang mentakrifkan sesuatu tingkah laku itu sebagai "bilazim"?</p>
+            <p>Perspektif <strong>Sosiobudaya</strong> menekankan bahawa konsep "normal" dan "abnormal" sangat bergantung pada <strong>norma, nilai, dan konteks budaya</strong> sesebuah masyarakat.</p>
+        </div>
+        
+        <div class="slide" id="slide18">
+            <h2>Tidak Konvensional vs. Bilazim</h2>
+            <p>Sesuatu yang luar biasa atau jarang berlaku tidak semestinya bilazim.</p>
+            <p>Ahli psikologi sering menggunakan kriteria "4D" untuk menilai:</p>
+            <ul>
+                <li><strong>Deviance (Menyimpang):</strong> Adakah ia melanggar norma sosial?</li>
+                <li><strong>Distress (Tertekan):</strong> Adakah ia menyebabkan penderitaan kepada individu?</li>
+                <li><strong>Dysfunction (Tidak Berfungsi):</strong> Adakah ia mengganggu kehidupan harian?</li>
+                <li><strong>Danger (Berbahaya):</strong> Adakah ia membahayakan diri sendiri atau orang lain?</li>
+            </ul>
+             <p>Sesuatu tingkah laku dianggap bilazim jika ia memenuhi beberapa kriteria ini, bukan hanya kerana ia pelik.</p>
+        </div>
+        
+        <div class="slide" id="slide19">
+            <h2>Rumusan: Model Biopsikososial</h2>
+            <p>Tiada satu punca tunggal untuk tingkah laku bilazim. Pemahaman moden menggunakan <strong>Model Biopsikososial</strong>.</p>
+            <p>Model ini mengintegrasikan ketiga-tiga faktor utama:</p>
+            <ul>
+                <li><strong>Bio:</strong> Genetik, kimia otak.</li>
+                <li><strong>Psiko:</strong> Konflik dalaman, pembelajaran, pemikiran.</li>
+                <li><strong>Sosial:</strong> Budaya, hubungan, persekitaran.</li>
+            </ul>
+            <p>Kesemua faktor ini saling berinteraksi untuk membentuk kesihatan mental seseorang.</p>
+        </div>
+        
+        <!-- Slide 20: Quiz -->
+        <div class="slide" id="slide20">
+            <h2>Kuiz Pantas!</h2>
+            <p style="text-align:center;">Menurut perspektif psikodinamik, apakah punca utama tingkah laku bilazim?</p>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkAnswer(this, false)">A. Pembelajaran daripada persekitaran</div>
+                <div class="quiz-option" onclick="checkAnswer(this, true)">B. Konflik yang tidak selesai dalam minda tidak sedar</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false)">C. Ketidakseimbangan kimia dalam otak</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false)">D. Halangan untuk mencapai potensi diri</div>
+            </div>
+            <p id="quiz-feedback"></p>
+        </div>
+        
+        <!-- Navigation Controls -->
+        <div class="nav-controls">
+            <button class="nav-btn" id="prevBtn">Sebelumnya</button>
+            <button class="nav-btn" id="nextBtn">Seterusnya</button>
+        </div>
+        <div id="slide-counter"></div>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-id" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-id')">&times;</span><h2>Id (Naluri)</h2><p>Bahagian paling primitif dalam personaliti yang mengandungi semua desakan biologi (lapar, dahaga, seks). Ia beroperasi berdasarkan prinsip kenikmatan, mencari kepuasan segera tanpa mengira akibat.</p></div></div>
+    <div id="modal-superego" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-superego')">&times;</span><h2>Superego (Moraliti)</h2><p>Mewakili nilai moral dan etika masyarakat yang diserap daripada ibu bapa dan persekitaran. Ia adalah suara hati nurani kita yang menilai betul dan salah. Superego berusaha untuk kesempurnaan.</p></div></div>
+    <div id="modal-ego" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-ego')">&times;</span><h2>Ego (Realiti)</h2><p>Pengantara antara Id yang tidak realistik dan Superego yang terlalu moralistik. Ego beroperasi berdasarkan prinsip realiti, berusaha untuk memuaskan kehendak Id dengan cara yang boleh diterima oleh masyarakat dan tidak melanggar moral Superego.</p></div></div>
+    <div id="modal-maslow" class="modal"><div class="modal-content"><span class="close-btn" onclick="closeModal('modal-maslow')">&times;</span><h2>Hierarki Keperluan Maslow</h2><p>Maslow percaya kita mesti memenuhi keperluan di tahap yang lebih rendah sebelum beralih ke tahap seterusnya. Gangguan pada mana-mana tahap boleh menghalang pertumbuhan peribadi dan menyumbang kepada masalah psikologi. Contohnya, seseorang yang sentiasa bimbang tentang keselamatan (tahap 2) tidak akan dapat fokus untuk membina hubungan yang sihat (tahap 3).</p></div></div>
+
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const slideCounter = document.getElementById('slide-counter');
+
+        function showSlide(index) {
+            // Reset quiz if leaving the quiz slide
+            if (currentSlide === totalSlides - 1 && index !== totalSlides - 1) {
+                resetQuiz();
+            }
+            
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            currentSlide = index;
+            updateCounter();
+        }
+
+        function updateCounter() {
+            slideCounter.textContent = `Slaid ${currentSlide + 1} / ${totalSlides}`;
+        }
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            if (currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            }
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        });
+        
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        function checkAnswer(optionElement, isCorrect) {
+            const feedbackEl = document.getElementById('quiz-feedback');
+            const options = document.querySelectorAll('.quiz-option');
+
+            // Disable further clicks
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+
+            if (isCorrect) {
+                optionElement.classList.add('correct');
+                feedbackEl.textContent = 'Betul! Jawapan yang tepat.';
+                feedbackEl.style.color = '#155724';
+            } else {
+                optionElement.classList.add('incorrect');
+                feedbackEl.textContent = 'Salah. Jawapan yang betul ialah B.';
+                feedbackEl.style.color = '#721c24';
+                // Highlight the correct answer
+                options.forEach(opt => {
+                    // A more robust way to find the correct answer
+                    if (opt.textContent.includes('Konflik yang tidak selesai')) {
+                        opt.classList.add('correct');
+                    }
+                });
+            }
+        }
+
+        function resetQuiz() {
+            const feedbackEl = document.getElementById('quiz-feedback');
+            const options = document.querySelectorAll('.quiz-option');
+            if (feedbackEl) {
+                feedbackEl.textContent = '';
+                feedbackEl.style.color = '';
+            }
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'auto';
+                opt.classList.remove('correct', 'incorrect');
+            });
+        }
+
+        // Initial setup
+        showSlide(0);
+
+    </script>
+</body>
+</html>

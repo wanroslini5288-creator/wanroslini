@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nota Slaid: Tingkah Laku Bilazim</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .presentation-container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 90vh; /* Set a relative height */
+        }
+        .slides-viewport {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 40px 50px;
+        }
+        .slide {
+            display: none;
+            animation: fadeIn 0.8s;
+        }
+        .slide.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-title {
+            font-size: 2.2em;
+            color: #0056b3;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .slide-subtitle {
+            font-size: 1.3em;
+            color: #555;
+            margin-bottom: 25px;
+        }
+        .slide-content ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .slide-content ul li {
+            background: #e9f5ff;
+            margin-bottom: 12px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            transition: transform 0.2s;
+        }
+        .slide-content ul li:hover {
+            transform: translateX(5px);
+        }
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: #f8f9fa;
+            border-top: 1px solid #dee2e6;
+            flex-shrink: 0;
+        }
+        .nav-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        .nav-button:hover {
+            background-color: #0056b3;
+            box-shadow: 0 4px 12px rgba(0,123,255,0.4);
+        }
+        .nav-button:disabled {
+            background-color: #c0c0c0;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        .slide-counter {
+            font-size: 1.1em;
+            color: #555;
+            font-weight: bold;
+        }
+        .interactive-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+        }
+        .tab-button {
+            padding: 12px 20px;
+            cursor: pointer;
+            border: none;
+            background-color: transparent;
+            font-size: 1.1em;
+            color: #007bff;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+        }
+        .tab-button.active {
+            border-bottom: 3px solid #007bff;
+            font-weight: bold;
+        }
+        .tab-content {
+            display: none;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 0 8px 8px 8px;
+            animation: fadeIn 0.5s;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .image-center {
+            display: block;
+            margin: 20px auto;
+            max-width: 80%;
+            height: auto;
+            border-radius: 8px;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .grid-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #007bff;
+        }
+        .grid-item h4 { margin-top: 0; }
+        .center-text { text-align: center; }
+        .final-slide {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 60vh;
+        }
+        /* Quiz Styles */
+        .quiz-container {
+            margin-top: 20px;
+        }
+        .question {
+            margin-bottom: 25px;
+        }
+        .question p {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .options label {
+            display: block;
+            background: #f1f1f1;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+        .options label:hover {
+            background: #e9e9e9;
+        }
+        .options input {
+            margin-right: 10px;
+        }
+        .options label.correct {
+            border-color: #28a745;
+            background-color: #e9f7ef;
+        }
+        .options label.incorrect {
+            border-color: #dc3545;
+            background-color: #fdeeee;
+        }
+        #quiz-result {
+            margin-top: 25px;
+            font-size: 1.2em;
+            font-weight: bold;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="presentation-container">
+        <div class="slides-viewport">
+            <!-- Slide 1: Tajuk -->
+            <div class="slide active" id="slide-1">
+                <div class="final-slide">
+                    <h1 class="slide-title" style="text-align:center; border-bottom: none;">Tingkah Laku Bilazim</h1>
+                    <h2 class="slide-subtitle" style="text-align:center;">Satu Pengenalan Komprehensif</h2>
+                    <p style="text-align:center; margin-top: 30px; font-size:1.2em;">Selamat datang ke sesi pembelajaran mengenai salah satu topik teras dalam bidang psikologi.</p>
+                    <p style="text-align:center; margin-top: 20px; font-size:1.1em; color: #444;">Disampaikan oleh: <br><strong>Dr. Wan Roslini bt Mat Rasik</strong></p>
+                </div>
+            </div>
+
+            <!-- Slide 2: Pengenalan -->
+            <div class="slide" id="slide-2">
+                <h2 class="slide-title">Pengenalan</h2>
+                <div class="slide-content">
+                    <p>Hari ini kita akan meneroka:</p>
+                    <ul>
+                        <li><strong>Definisi Asas:</strong> Apa sebenarnya tingkah laku bilazim?</li>
+                        <li><strong>Perspektif Psikologi:</strong>
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li>Psikodinamik</li>
+                                <li>Behaviorisme</li>
+                                <li>Humanistik</li>
+                                <li>Psikososial</li>
+                            </ul>
+                        </li>
+                        <li><strong>Perspektif Klinikal:</strong> Peranan faktor biologi.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 3: Apa Itu Normal? -->
+            <div class="slide" id="slide-3">
+                <h2 class="slide-title">Apa Itu "Normal"?</h2>
+                <div class="slide-content">
+                    <p>Sebelum mendefinisikan "bilazim" (abnormal), kita perlu faham apa itu "normal". Konsep normal sering dikaitkan dengan:</p>
+                    <ul>
+                        <li><strong>Norma Statistik:</strong> Perilaku yang paling kerap berlaku dalam populasi.</li>
+                        <li><strong>Norma Sosial:</strong> Perilaku yang diterima oleh masyarakat atau budaya.</li>
+                        <li><strong>Fungsi Optimum:</strong> Keupayaan untuk berfungsi secara sihat dan efektif.</li>
+                    </ul>
+                    <p><strong>Penting:</strong> Normal adalah konsep yang subjektif dan sangat dipengaruhi oleh konteks budaya.</p>
+                </div>
+            </div>
+            
+            <!-- Slide 4: Definisi Tingkah Laku Bilazim (4D) -->
+            <div class="slide" id="slide-4">
+                <h2 class="slide-title">Definisi Tingkah Laku Bilazim</h2>
+                <h3 class="slide-subtitle">Menggunakan Konsep "Empat D"</h3>
+                <div class="slide-content grid-container">
+                    <div class="grid-item"><h4>1. Devian (Menyimpang)</h4><p>Tingkah laku yang berbeza secara ekstrem, aneh atau tidak lazim berbanding norma sosial.</p></div>
+                    <div class="grid-item"><h4>2. Distres (Penderitaan)</h4><p>Tingkah laku atau perasaan yang menyebabkan penderitaan emosi kepada individu.</p></div>
+                    <div class="grid-item"><h4>3. Disfungsi (Tidak Berfungsi)</h4><p>Tingkah laku yang mengganggu keupayaan individu untuk menjalankan aktiviti harian (kerja, hubungan sosial).</p></div>
+                    <div class="grid-item"><h4>4. Danger (Bahaya)</h4><p>Tingkah laku yang membahayakan diri sendiri atau orang lain.</p></div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Contoh "Empat D" -->
+            <div class="slide" id="slide-5">
+                <h2 class="slide-title">Contoh Aplikasi "Empat D"</h2>
+                 <div class="slide-content">
+                    <p>Mari lihat contoh bagi seorang yang mengalami <strong>Agorafobia</strong> (ketakutan melampau terhadap tempat terbuka atau sesak):</p>
+                    <ul>
+                        <li><strong>Devian:</strong> Menolak untuk keluar rumah selama berbulan-bulan adalah tidak lazim.</li>
+                        <li><strong>Distres:</strong> Individu merasa cemas dan tertekan apabila memikirkan untuk keluar.</li>
+                        <li><strong>Disfungsi:</strong> Tidak dapat pergi bekerja, membeli barang keperluan, atau berjumpa kawan.</li>
+                        <li><strong>Danger:</strong> Mungkin kurang relevan, tetapi pengabaian diri boleh membawa risiko kesihatan.</li>
+                    </ul>
+                 </div>
+            </div>
+
+            <!-- Slide 6: Konteks Budaya -->
+            <div class="slide" id="slide-6">
+                <h2 class="slide-title">Peranan Konteks Budaya</h2>
+                <div class="slide-content">
+                    <p>Sesuatu tingkah laku tidak boleh dilabel "bilazim" tanpa memahami konteks budayanya.</p>
+                    <ul>
+                        <li><strong>Contoh 1:</strong> Mendengar "suara" orang yang telah meninggal mungkin dilihat sebagai bilazim dalam budaya Barat, tetapi dianggap sebagai pengalaman spiritual dalam sesetengah budaya lain.</li>
+                        <li><strong>Contoh 2:</strong> Bertentang mata secara langsung dianggap sopan di satu budaya, tetapi biadab di budaya yang lain.</li>
+                    </ul>
+                    <p>Ini dikenali sebagai <strong>relativisme budaya</strong>.</p>
+                </div>
+            </div>
+
+            <!-- Slide 7: Peralihan ke Perspektif -->
+            <div class="slide" id="slide-7">
+                 <h2 class="slide-title">Pelbagai Perspektif Psikologi</h2>
+                 <div class="slide-content center-text">
+                    <p style="font-size: 1.2em;">Tiada satu punca tunggal untuk tingkah laku bilazim.</p>
+                    <p>Pelbagai aliran psikologi menawarkan penjelasan yang berbeza, masing-masing menyumbang kepada pemahaman kita secara keseluruhan.</p>
+                    <img src="https://placehold.co/400x250/E8F5E9/4CAF50?text=Pelbagai+Perspektif" alt="Imej Pelbagai Perspektif" class="image-center" style="max-width: 350px;">
+                 </div>
+            </div>
+
+            <!-- Slide 8: Perspektif Psikodinamik -->
+            <div class="slide" id="slide-8">
+                <h2 class="slide-title">1. Perspektif Psikodinamik</h2>
+                <div class="slide-content">
+                    <p><strong>Pengasas Utama:</strong> Sigmund Freud.</p>
+                    <p><strong>Idea Teras:</strong> Tingkah laku bilazim berpunca daripada <strong>konflik tidak sedar</strong> yang berasal dari zaman kanak-kanak.</p>
+                    <p>Tiga komponen personaliti yang sentiasa berkonflik:</p>
+                    <ul>
+                        <li><strong>Id:</strong> Bahagian primitif yang didorong oleh nafsu dan keinginan (Prinsip Kenikmatan).</li>
+                        <li><strong>Ego:</strong> Pengantara realiti yang cuba memenuhi kehendak Id secara rasional (Prinsip Realiti).</li>
+                        <li><strong>Superego:</strong> Pegangan moral dan nilai masyarakat (Suara Hati).</li>
+                    </ul>
+                    <p>Keresahan dan tingkah laku bilazim muncul apabila Ego gagal mengimbangi Id dan Superego.</p>
+                </div>
+            </div>
+
+            <!-- Slide 9: Interaktif Psikodinamik -->
+            <div class="slide" id="slide-9">
+                <h2 class="slide-title">Konflik Id, Ego & Superego</h2>
+                <div class="interactive-tabs">
+                    <button class="tab-button active" onclick="openTab(event, 'Id')">Id</button>
+                    <button class="tab-button" onclick="openTab(event, 'Ego')">Ego</button>
+                    <button class="tab-button" onclick="openTab(event, 'Superego')">Superego</button>
+                </div>
+                <div id="Id" class="tab-content active">
+                    <h3>Apabila Id Menguasai</h3>
+                    <p>Seseorang mungkin bertindak mengikut nafsu tanpa mengira akibatnya. Ini boleh membawa kepada tingkah laku impulsif, mementingkan diri, atau ketagihan.</p>
+                    <p><strong>Contoh:</strong> Mengambil barang di kedai tanpa membayar kerana menginginkannya ketika itu juga.</p>
+                </div>
+                <div id="Ego" class="tab-content">
+                    <h3>Peranan Ego</h3>
+                    <p>Ego yang sihat dapat mencari jalan tengah. Ia menangguhkan kepuasan segera yang dituntut oleh Id sehingga cara yang sesuai dan diterima masyarakat ditemui.</p>
+                     <p><strong>Contoh:</strong> Anda sangat lapar (Id), tetapi Ego membuat anda menunggu untuk membayar makanan sebelum memakannya.</p>
+                </div>
+                <div id="Superego" class="tab-content">
+                    <h3>Apabila Superego Terlalu Kuat</h3>
+                    <p>Seseorang mungkin menjadi terlalu kritikal terhadap diri sendiri, merasa bersalah sepanjang masa, dan menetapkan standard yang mustahil untuk dicapai. Ini boleh membawa kepada keresahan dan kemurungan.</p>
+                    <p><strong>Contoh:</strong> Merasa sangat bersalah dan membenci diri sendiri hanya kerana membuat kesilapan kecil.</p>
+                </div>
+            </div>
+
+            <!-- Slide 10: Perspektif Behaviorisme -->
+            <div class="slide" id="slide-10">
+                <h2 class="slide-title">2. Perspektif Behaviorisme</h2>
+                <div class="slide-content">
+                    <p><strong>Tokoh Utama:</strong> Ivan Pavlov, J.B. Watson, B.F. Skinner.</p>
+                    <p><strong>Idea Teras:</strong> Tingkah laku bilazim, sama seperti tingkah laku normal, adalah <strong>dipelajari</strong> daripada persekitaran.</p>
+                    <p>Fokus kepada tingkah laku yang boleh diperhatikan, bukan proses mental dalaman. Dua proses pembelajaran utama:</p>
+                    <ul>
+                        <li><strong>Pelaziman Klasik:</strong> Belajar melalui perkaitan (cth: fobia).</li>
+                        <li><strong>Pelaziman Operan:</strong> Belajar melalui akibat (peneguhan dan dendaan).</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Slide 11: Contoh Behaviorisme -->
+            <div class="slide" id="slide-11">
+                <h2 class="slide-title">Contoh Pembelajaran Tingkah Laku Bilazim</h2>
+                <div class="slide-content grid-container">
+                    <div class="grid-item">
+                        <h4>Pelaziman Klasik (Fobia)</h4>
+                        <p>Seorang kanak-kanak digigit anjing (rangsangan tak terlazim) dan merasa takut (respons tak terlazim). Selepas itu, setiap kali melihat anjing (rangsangan terlazim), dia akan merasa takut (respons terlazim). Fobia terhadap anjing telah dipelajari.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h4>Pelaziman Operan (Keresahan)</h4>
+                        <p>Seseorang yang takut berucap di khalayak ramai akan mengelak dari situasi tersebut. Tindakan mengelak ini menghilangkan rasa cemas (akibat yang melegakan). Ini adalah <strong>peneguhan negatif</strong>, yang menyebabkan tingkah laku mengelak itu lebih berkemungkinan berulang pada masa hadapan.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 12: Perspektif Humanistik -->
+            <div class="slide" id="slide-12">
+                <h2 class="slide-title">3. Perspektif Humanistik</h2>
+                <div class="slide-content">
+                     <p><strong>Tokoh Utama:</strong> Carl Rogers, Abraham Maslow.</p>
+                     <p><strong>Idea Teras:</strong> Menekankan kebaikan semula jadi manusia, kebebasan memilih, dan kecenderungan untuk mencapai potensi diri (<strong>penyempurnaan kendiri</strong>).</p>
+                     <p>Tingkah laku bilazim berlaku apabila:</p>
+                     <ul>
+                        <li>Seseorang dinafikan penerimaan positif tanpa syarat (umpamanya, hanya disayangi jika memenuhi syarat tertentu).</li>
+                        <li>Persekitaran menghalang proses semula jadi ke arah pertumbuhan peribadi.</li>
+                        <li>Wujud jurang yang besar antara "diri sebenar" dan "diri ideal".</li>
+                     </ul>
+                </div>
+            </div>
+            
+            <!-- Slide 13: Hierarki Keperluan Maslow -->
+            <div class="slide" id="slide-13">
+                <h2 class="slide-title">Hierarki Keperluan Maslow</h2>
+                <div class="slide-content center-text">
+                    <p>Menurut Maslow, kegagalan memenuhi keperluan di mana-mana peringkat boleh menyumbang kepada masalah psikologi.</p>
+                    <img src="https://placehold.co/500x350/E3F2FD/03A9F4?text=Hierarki+Keperluan+Maslow" alt="Imej Hierarki Keperluan Maslow" class="image-center" style="max-width: 450px;">
+                    <p>Contohnya, jika keperluan untuk kasih sayang dan kepunyaan tidak dipenuhi, ia boleh membawa kepada kemurungan dan keresahan.</p>
+                </div>
+            </div>
+
+            <!-- Slide 14: Perspektif Psikososial -->
+            <div class="slide" id="slide-14">
+                <h2 class="slide-title">4. Perspektif Psikososial</h2>
+                <div class="slide-content">
+                    <p><strong>Tokoh Utama:</strong> Erik Erikson.</p>
+                    <p><strong>Idea Teras:</strong> Menekankan interaksi antara faktor psikologi dalaman (psycho) dan persekitaran sosial (social) sepanjang hayat.</p>
+                    <p>Perkembangan personaliti berlaku melalui lapan peringkat. Setiap peringkat mempunyai <strong>krisis psikososial</strong> yang perlu diselesaikan.</p>
+                    <ul>
+                        <li>Kejayaan menyelesaikan krisis membawa kepada personaliti yang sihat (virtue).</li>
+                        <li>Kegagalan menyelesaikannya boleh membawa kepada masalah dalam fungsi personaliti dan sosial.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Slide 15: Contoh Peringkat Erikson -->
+            <div class="slide" id="slide-15">
+                <h2 class="slide-title">Contoh Krisis Psikososial Erikson</h2>
+                <div class="slide-content">
+                    <p><strong>Peringkat 1: Kepercayaan lwn. Ketidakpercayaan (Bayi, 0-1 tahun)</strong></p>
+                    <ul>
+                        <li><strong>Krisis:</strong> Adakah dunia ini tempat yang selamat? Bolehkah saya mempercayai orang di sekeliling saya?</li>
+                        <li><strong>Penyelesaian Berjaya:</strong> Jika penjaga konsisten memberi jagaan dan kasih sayang, bayi akan membina kepercayaan.</li>
+                        <li><strong>Penyelesaian Gagal:</strong> Pengabaian atau jagaan yang tidak konsisten membawa kepada ketidakpercayaan.</li>
+                        <li><strong>Kesan Jangka Panjang:</strong> Kegagalan di peringkat ini boleh menyumbang kepada masalah hubungan, keresahan, dan kesukaran mempercayai orang lain di alam dewasa.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 16: Peralihan ke Perspektif Klinikal -->
+            <div class="slide" id="slide-16">
+                <h2 class="slide-title">Perspektif Klinikal</h2>
+                <div class="slide-content center-text">
+                    <p style="font-size: 1.2em;">Perspektif ini melihat tingkah laku bilazim sebagai simptom kepada penyakit yang mempunyai asas fizikal.</p>
+                    <p>Fokus utama adalah pada otak dan sistem biologi badan.</p>
+                    <img src="https://placehold.co/400x250/FBE9E7/FF5722?text=Asas+Biologi" alt="Imej Asas Biologi" class="image-center" style="max-width: 300px;">
+                </div>
+            </div>
+            
+            <!-- Slide 17: Perspektif Biologi -->
+            <div class="slide" id="slide-17">
+                <h2 class="slide-title">5. Perspektif Biologi</h2>
+                <div class="slide-content">
+                    <p><strong>Idea Teras:</strong> Punca masalah psikologi boleh dikesan pada struktur atau fungsi badan, terutamanya otak.</p>
+                     <div class="grid-container">
+                        <div class="grid-item">
+                            <h4>🧠 Struktur Otak</h4>
+                            <p>Kerosakan atau perbezaan pada bahagian tertentu otak. Contohnya, saiz ventrikel yang lebih besar pada sesetengah pesakit Skizofrenia.</p>
+                        </div>
+                        <div class="grid-item">
+                            <h4>🧬 Genetik & Keturunan</h4>
+                            <p>Kecenderungan untuk mendapat sesetengah penyakit mental boleh diwarisi. Jika anda mempunyai ahli keluarga dengan kemurungan, risiko anda lebih tinggi.</p>
+                        </div>
+                        <div class="grid-item">
+                            <h4>🧪 Bahan Kimia Otak (Neurotransmitter)</h4>
+                            <p>Ketidakseimbangan pada tahap neurotransmitter seperti serotonin, dopamin, dan norepinefrin dikaitkan dengan pelbagai gangguan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 18: Interaktif Biologi -->
+            <div class="slide" id="slide-18">
+                <h2 class="slide-title">Bagaimana Faktor Biologi Mempengaruhi?</h2>
+                <div class="interactive-tabs">
+                    <button class="tab-button active" onclick="openTab(event, 'Neuro2')">Neurotransmitter</button>
+                    <button class="tab-button" onclick="openTab(event, 'Genetik2')">Genetik</button>
+                </div>
+                <div id="Neuro2" class="tab-content active">
+                    <h3>Ketidakseimbangan Neurotransmitter</h3>
+                    <p>Ini adalah antara sasaran utama rawatan ubat-ubatan (psikofarmakologi).</p>
+                    <ul>
+                        <li><strong>Serotonin Rendah:</strong> Sering dikaitkan dengan kemurungan dan keresahan. Ubat SSRI (seperti Prozac) berfungsi untuk meningkatkan tahap serotonin.</li>
+                        <li><strong>Dopamin Berlebihan:</strong> Dikaitkan dengan simptom psikotik seperti halusinasi dalam Skizofrenia.</li>
+                    </ul>
+                </div>
+                <div id="Genetik2" class="tab-content">
+                    <h3>Kecenderungan Genetik</h3>
+                    <p>Genetik tidak menentukan takdir, tetapi ia boleh mewujudkan <strong>kerentanan</strong> (vulnerability).</p>
+                    <p>Model <strong>Diathesis-Stress</strong> mencadangkan bahawa seseorang mungkin mewarisi kecenderungan (diathesis) untuk satu gangguan, tetapi ia hanya akan muncul jika dicetuskan oleh tekanan (stress) dari persekitaran.</p>
+                    <p><strong>Contoh:</strong> Seseorang mungkin mempunyai gen untuk kemurungan, tetapi tidak akan mengalaminya sehinggalah dia melalui peristiwa hidup yang sangat menekan seperti kehilangan pekerjaan.</p>
+                </div>
+            </div>
+            
+            <!-- Slide 19: Kuiz Interaktif -->
+            <div class="slide" id="slide-19">
+                <h2 class="slide-title">Kuiz Interaktif</h2>
+                <div class="quiz-container">
+                    <div class="question">
+                        <p>1. Manakah antara berikut BUKAN sebahagian daripada "Empat D" dalam definisi tingkah laku bilazim?</p>
+                        <div class="options" id="q1-options">
+                            <label><input type="radio" name="q1" value="a"> a) Devian</label>
+                            <label><input type="radio" name="q1" value="b"> b) Dinamik</label>
+                            <label><input type="radio" name="q1" value="c"> c) Distres</label>
+                            <label><input type="radio" name="q1" value="d"> d) Disfungsi</label>
+                        </div>
+                    </div>
+                    <div class="question">
+                        <p>2. Perspektif manakah yang menekankan peranan konflik tidak sedar dari zaman kanak-kanak?</p>
+                        <div class="options" id="q2-options">
+                            <label><input type="radio" name="q2" value="a"> a) Behaviorisme</label>
+                            <label><input type="radio" name="q2" value="b"> b) Humanistik</label>
+                            <label><input type="radio" name="q2" value="c"> c) Psikodinamik</label>
+                            <label><input type="radio" name="q2" value="d"> d) Biologi</label>
+                        </div>
+                    </div>
+                    <div class="question">
+                        <p>3. Ketidakseimbangan neurotransmitter seperti serotonin adalah fokus utama perspektif...</p>
+                        <div class="options" id="q3-options">
+                            <label><input type="radio" name="q3" value="a"> a) Psikososial</label>
+                            <label><input type="radio" name="q3" value="b"> b) Behaviorisme</label>
+                            <label><input type="radio" name="q3" value="c"> c) Humanistik</label>
+                            <label><input type="radio" name="q3" value="d"> d) Biologi</label>
+                        </div>
+                    </div>
+                    <button class="nav-button" onclick="checkQuiz()" id="quiz-submit-btn" style="display: block; margin: 20px auto 0;">Semak Jawapan</button>
+                    <div id="quiz-result"></div>
+                </div>
+            </div>
+
+            <!-- Slide 20: Kesimpulan -->
+            <div class="slide" id="slide-20">
+                <h2 class="slide-title">Kesimpulan: Model Biopsikososial</h2>
+                <div class="slide-content">
+                    <p>Setiap perspektif memberikan pandangan yang berharga, tetapi tiada satu pun yang lengkap secara bersendirian.</p>
+                    <p>Pendekatan moden mengintegrasikan kesemua faktor ini dalam <strong>Model Biopsikososial</strong>.</p>
+                    <div class="grid-container">
+                        <div class="grid-item" style="border-color:#28a745;"><h4>Biologi</h4><p>Genetik, kimia otak, struktur otak.</p></div>
+                        <div class="grid-item" style="border-color:#dc3545;"><h4>Psikologi</h4><p>Personaliti, cara berfikir, pengalaman lalu, pembelajaran.</p></div>
+                        <div class="grid-item" style="border-color:#ffc107;"><h4>Sosial</h4><p>Keluarga, budaya, status sosioekonomi, hubungan.</p></div>
+                    </div>
+                    <p style="margin-top:20px;">Pemahaman terbaik datang daripada melihat bagaimana ketiga-tiga domain ini berinteraksi.</p>
+                </div>
+            </div>
+
+            <!-- Slide 21: Q&A -->
+            <div class="slide final-slide" id="slide-21">
+                <h1 class="slide-title">Sesi Soal Jawab</h1>
+                <h2 class="slide-subtitle">Terima Kasih</h2>
+                <p style="font-size:1.2em;">Ada sebarang pertanyaan?</p>
+            </div>
+        </div>
+
+        <!-- Navigasi Tetap -->
+        <div class="navigation">
+            <button id="prevBtn" class="nav-button" onclick="changeSlide(-1)">Sebelumnya</button>
+            <span id="slideCounter" class="slide-counter">1 / 21</span>
+            <button id="nextBtn" class="nav-button" onclick="changeSlide(1)">Seterusnya</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let currentSlide = 1;
+            const totalSlides = 21;
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const slideCounter = document.getElementById('slideCounter');
+            const slidesViewport = document.querySelector('.slides-viewport');
+
+            function showSlide(slideNumber) {
+                slides.forEach(slide => slide.classList.remove('active'));
+                const newSlide = document.querySelector(`#slide-${slideNumber}`);
+                if (newSlide) {
+                    newSlide.classList.add('active');
+                }
+                
+                slideCounter.innerText = `${slideNumber} / ${totalSlides}`;
+                
+                prevBtn.disabled = (slideNumber === 1);
+                nextBtn.disabled = (slideNumber === totalSlides);
+                
+                // Scroll to top of viewport on slide change
+                slidesViewport.scrollTop = 0;
+            }
+
+            window.changeSlide = function(direction) {
+                const newSlideNumber = currentSlide + direction;
+                if (newSlideNumber >= 1 && newSlideNumber <= totalSlides) {
+                    currentSlide = newSlideNumber;
+                    showSlide(currentSlide);
+                }
+            }
+
+            window.openTab = function(evt, tabName) {
+                let i, tabcontent, tablinks;
+                const parentSlide = evt.currentTarget.closest('.slide');
+                
+                tabcontent = parentSlide.getElementsByClassName("tab-content");
+                for (i = 0; i < tabcontent.length; i++) {
+                    tabcontent[i].style.display = "none";
+                    tabcontent[i].classList.remove('active');
+                }
+
+                tablinks = parentSlide.getElementsByClassName("tab-button");
+                for (i = 0; i < tablinks.length; i++) {
+                    tablinks[i].classList.remove("active");
+                }
+                
+                const tabToShow = parentSlide.querySelector('#' + tabName);
+                if(tabToShow) {
+                    tabToShow.style.display = "block";
+                    tabToShow.classList.add('active');
+                }
+                evt.currentTarget.classList.add("active");
+            }
+            
+            window.checkQuiz = function() {
+                const correctAnswers = {
+                    q1: 'b',
+                    q2: 'c',
+                    q3: 'd'
+                };
+                let score = 0;
+                
+                for (const q in correctAnswers) {
+                    const options = document.querySelectorAll(`input[name="${q}"]`);
+                    let selectedAnswer = null;
+                    
+                    options.forEach(option => {
+                        const label = option.parentElement;
+                        label.classList.remove('correct', 'incorrect'); // Reset styles
+                        if (option.checked) {
+                            selectedAnswer = option.value;
+                        }
+                    });
+
+                    if (selectedAnswer) {
+                        const selectedLabel = document.querySelector(`input[name="${q}"][value="${selectedAnswer}"]`).parentElement;
+                        if (selectedAnswer === correctAnswers[q]) {
+                            score++;
+                            selectedLabel.classList.add('correct');
+                        } else {
+                            selectedLabel.classList.add('incorrect');
+                        }
+                    }
+                    
+                    // Also highlight the correct answer
+                    const correctLabel = document.querySelector(`input[name="${q}"][value="${correctAnswers[q]}"]`).parentElement;
+                    if (!correctLabel.classList.contains('correct')) {
+                         correctLabel.classList.add('correct');
+                    }
+                }
+                
+                const resultDiv = document.getElementById('quiz-result');
+                resultDiv.innerHTML = `Anda mendapat ${score} daripada 3 soalan dengan betul!`;
+                
+                const submitBtn = document.getElementById('quiz-submit-btn');
+                if(submitBtn) {
+                    submitBtn.disabled = true;
+                }
+            }
+
+            // Initialize first slide
+            showSlide(currentSlide);
+        });
+    </script>
+
+</body>
+</html>

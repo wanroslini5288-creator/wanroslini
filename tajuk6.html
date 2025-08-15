@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isu-isu Bilazim Masa Kini</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #presentation-container {
+            width: 900px;
+            height: 600px;
+            position: relative;
+            background-color: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease-in-out, visibility 0.6s;
+            padding: 40px 60px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: #fff;
+        }
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .slide h1, .slide h2 {
+            color: #b30000;
+            margin-bottom: 20px;
+        }
+        .slide h1 { font-size: 2.8em; }
+        .slide h2 { font-size: 2.2em; }
+        .slide p, .slide li {
+            font-size: 1.15em;
+            line-height: 1.6;
+            text-align: left;
+            max-width: 85%;
+        }
+        .slide ul { list-style-type: '❌ '; padding-left: 30px; }
+
+        /* Navigation */
+        .nav-controls {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .nav-btn {
+            background-color: #d9534f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .nav-btn:hover { background-color: #c9302c; }
+        #slide-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 1em;
+            color: #666;
+        }
+
+        /* Interactive Elements */
+        .interactive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .grid-item {
+            background-color: #f2dede;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #d9534f;
+            cursor: default;
+            font-size: 0.9em;
+        }
+        .grid-item h3 { margin-top: 0; color: #a94442; }
+        
+        /* Specific Slide Styles */
+        #slide1 { background: linear-gradient(135deg, #c9302c, #a94442); color: white;}
+        #slide1 h1, #slide1 p { color: white; }
+
+        /* Quiz Styles */
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 80%;
+            margin-top: 20px;
+        }
+        .quiz-option {
+            background-color: #f9f2f4;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #d9534f;
+            cursor: pointer;
+            transition: background-color 0.3s, border-color 0.3s;
+            text-align: left;
+        }
+        .quiz-option:hover {
+            background-color: #f2dede;
+        }
+        .quiz-option.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        .quiz-option.incorrect {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        .quiz-feedback {
+            font-size: 1.2em;
+            min-height: 25px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="presentation-container">
+
+        <!-- Slide 1: Title -->
+        <div class="slide active" id="slide1">
+            <h1>Isu-isu Bilazim Masa Kini</h1>
+            <p style="font-size: 1.5em; text-align: center;">Satu Tinjauan Terhadap Cabaran Sosial</p>
+        </div>
+
+        <!-- Slide 2: Introduction -->
+        <div class="slide" id="slide2">
+            <h2>Definisi Isu Bilazim</h2>
+            <p>Isu-isu bilazim merujuk kepada corak tingkah laku yang melanggar norma sosial, peraturan, atau undang-undang yang diterima oleh masyarakat.</p>
+            <ul>
+                <li>Ia sering dikaitkan dengan golongan remaja dan belia.</li>
+                <li>Tingkah laku ini boleh mendatangkan kemudaratan kepada diri sendiri, orang lain, dan persekitaran.</li>
+                <li>Memahami isu-isu ini penting untuk langkah pencegahan dan pemulihan.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 3: Overview -->
+        <div class="slide" id="slide3">
+            <h2>Skop Perbincangan</h2>
+            <p style="text-align:center;">Kita akan melihat beberapa isu utama yang menjadi kebimbangan pada hari ini:</p>
+            <div class="interactive-grid">
+                <div class="grid-item"><h3>Tingkah Laku Disruptif</h3></div>
+                <div class="grid-item"><h3>Buli</h3></div>
+                <div class="grid-item"><h3>Lepak & Ponteng</h3></div>
+                <div class="grid-item"><h3>Gengsterisme</h3></div>
+                <div class="grid-item"><h3>Anti Sosial & Delinkuen</h3></div>
+                <div class="grid-item"><h3>Seksual</h3></div>
+            </div>
+        </div>
+
+        <!-- Section 1: Disruptive -->
+        <div class="slide" id="slide4">
+            <h2>1. Tingkah Laku Disruptif</h2>
+            <p>Ini adalah istilah umum bagi tingkah laku yang mengganggu kelancaran sesuatu aktiviti, sama ada di dalam kelas, di rumah, atau di tempat awam.</p>
+            <ul>
+                <li>Ia sering menjadi tanda awal kepada masalah tingkah laku yang lebih serius.</li>
+                <li>Contohnya termasuk membuat bising, mengganggu orang lain, dan enggan mematuhi arahan.</li>
+            </ul>
+        </div>
+        
+        <!-- Section 2: Buli -->
+        <div class="slide" id="slide5">
+            <h2>2. Buli</h2>
+            <p>Buli ialah perbuatan agresif yang berulang dengan niat untuk menyakiti individu lain yang dianggap lebih lemah. Wujud ketidakseimbangan kuasa.</p>
+            <ul>
+                <li><strong>Buli Fizikal:</strong> Memukul, menendang, menolak.</li>
+                <li><strong>Buli Lisan:</strong> Mengejek, mengancam, memanggil nama.</li>
+                <li><strong>Buli Sosial:</strong> Menyisihkan, menyebar gosip.</li>
+                <li><strong>Buli Siber:</strong> Menggunakan teknologi untuk mengganggu atau mengugut.</li>
+            </ul>
+        </div>
+        
+        <!-- Section 3: Lepak & Ponteng -->
+        <div class="slide" id="slide6">
+            <h2>3. Lepak dan Ponteng</h2>
+            <p>Walaupun nampak berbeza, kedua-dua isu ini sering berkait rapat.</p>
+            <ul>
+                <li><strong>Lepak:</strong> Menghabiskan masa tanpa tujuan di tempat awam, selalunya membawa kepada aktiviti tidak berfaedah.</li>
+                <li><strong>Ponteng:</strong> Tidak hadir ke sekolah tanpa sebab yang munasabah. Ia adalah pintu kepada pelbagai masalah sosial lain.</li>
+            </ul>
+        </div>
+        <div class="slide" id="slide7">
+            <h2>Kesan Ponteng Sekolah</h2>
+            <ul>
+                <li>Ketinggalan dalam pelajaran dan risiko kegagalan akademik.</li>
+                <li>Meningkatkan risiko terjebak dalam aktiviti negatif seperti merokok, penyalahgunaan dadah, dan jenayah kecil.</li>
+                <li>Merosakkan hubungan dengan pihak sekolah dan ibu bapa.</li>
+            </ul>
+        </div>
+        
+        <!-- Section 4: Gengsterisme -->
+        <div class="slide" id="slide8">
+            <h2>4. Gengsterisme</h2>
+            <p>Merujuk kepada penglibatan individu, terutamanya remaja, dalam kumpulan (geng) yang melakukan aktiviti anti sosial atau jenayah.</p>
+            <ul>
+                <li>Aktiviti termasuk pergaduhan antara kumpulan, memeras ugut, vandalisme, dan jenayah yang lebih serius.</li>
+                <li>Remaja menyertai geng atas pelbagai sebab seperti mencari identiti, perlindungan, atau pengaruh rakan sebaya.</li>
+            </ul>
+        </div>
+
+        <!-- Section 5: Anti Sosial & Delinkuen -->
+        <div class="slide" id="slide9">
+            <h2>5. Tingkah Laku Anti Sosial</h2>
+            <p>Ini adalah istilah payung yang merangkumi perbuatan yang tidak mengambil kira hak dan perasaan orang lain.</p>
+            <ul>
+                <li>Ciri-cirinya termasuk penipuan, vandalisme, pencerobohan, dan keganasan terhadap manusia atau haiwan.</li>
+                <li>Ia menunjukkan kegagalan untuk mematuhi norma sosial.</li>
+            </ul>
+        </div>
+        <div class="slide" id="slide10">
+            <h2>Delinkuen Juvana</h2>
+            <p>Delinkuen merujuk kepada tingkah laku anti sosial atau jenayah yang dilakukan oleh individu di bawah umur dewasa (remaja).</p>
+            <ul>
+                <li>Ia adalah istilah undang-undang.</li>
+                <li>Contohnya termasuk mencuri, merosakkan harta benda awam, dan melanggar perintah berkurung.</li>
+                <li>Ia adalah petunjuk awal kepada corak jenayah pada masa dewasa jika tidak ditangani.</li>
+            </ul>
+        </div>
+
+        <!-- Section 6: Seksual -->
+        <div class="slide" id="slide11">
+            <h2>6. Isu Seksual</h2>
+            <p>Ini merujuk kepada tingkah laku seksual yang dianggap tidak sesuai atau berisiko, terutamanya dalam kalangan remaja.</p>
+            <ul>
+                <li><strong>Tingkah Laku Seksual Berisiko:</strong> Seks tanpa perlindungan yang boleh membawa kepada kehamilan remaja dan penyakit jangkitan seksual (STD).</li>
+                <li><strong>Gangguan Seksual:</strong> Perbuatan tidak diingini yang bersifat seksual.</li>
+                <li><strong>Ketagihan Pornografi:</strong> Pendedahan berlebihan kepada bahan lucah yang memberi kesan kepada pemikiran dan tingkah laku.</li>
+            </ul>
+        </div>
+        
+        <div class="slide" id="slide12">
+            <h2>Faktor-faktor Penyumbang</h2>
+            <p>Pelbagai faktor boleh menyumbang kepada isu-isu bilazim ini:</p>
+            <div class="interactive-grid">
+                <div class="grid-item"><h3>Individu</h3><p>Kawalan diri yang lemah, masalah kesihatan mental.</p></div>
+                <div class="grid-item"><h3>Keluarga</h3><p>Kurang pengawasan, konflik keluarga, perpecahan.</p></div>
+                <div class="grid-item"><h3>Rakan Sebaya</h3><p>Pengaruh negatif, tekanan untuk menyesuaikan diri.</p></div>
+                <div class="grid-item"><h3>Persekitaran</h3><p>Sekolah, komuniti, media massa.</p></div>
+            </div>
+        </div>
+
+        <div class="slide" id="slide13">
+            <h2>Langkah Pencegahan</h2>
+            <p>Menangani isu-isu ini memerlukan pendekatan pelbagai peringkat:</p>
+            <ul>
+                <li><strong>Peranan Ibu Bapa:</strong> Memberi perhatian, kasih sayang, dan menetapkan had yang jelas.</li>
+                <li><strong>Peranan Sekolah:</strong> Mewujudkan persekitaran sekolah yang selamat dan program-program intervensi.</li>
+                <li><strong>Peranan Komuniti:</strong> Menyediakan aktiviti sihat untuk remaja dan sokongan sosial.</li>
+                <li><strong>Peranan Individu:</strong> Membina jati diri dan kemahiran untuk menolak pengaruh negatif.</li>
+            </ul>
+        </div>
+
+        <div class="slide" id="slide14">
+            <h2>Rumusan</h2>
+            <p>Isu-isu bilazim masa kini adalah masalah kompleks yang berpunca daripada interaksi pelbagai faktor.</p>
+            <p>Ia bukan sahaja masalah individu atau keluarga, tetapi masalah seluruh masyarakat.</p>
+            <p>Kerjasama bersepadu daripada semua pihak adalah penting untuk mewujudkan persekitaran yang sihat bagi generasi muda.</p>
+        </div>
+
+        <div class="slide" id="slide15">
+            <h2>Sesi Kuiz Bermula!</h2>
+            <p>Uji kefahaman anda tentang topik yang telah dibincangkan.</p>
+            <p style="text-align:center; font-size: 1.5em; margin-top: 30px;">Sedia?</p>
+        </div>
+
+        <!-- Quiz -->
+        <div class="slide" id="slide16">
+            <h2>Kuiz 1/5</h2>
+            <p style="text-align:center;">Perbuatan mengejek rakan melalui media sosial dikategorikan sebagai...</p>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q1')">A. Buli Fizikal</div>
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q1')">B. Buli Siber</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q1')">C. Buli Sosial</div>
+            </div>
+            <p class="quiz-feedback" id="q1-feedback"></p>
+        </div>
+        <div class="slide" id="slide17">
+            <h2>Kuiz 2/5</h2>
+            <p style="text-align:center;">Apakah istilah undang-undang bagi jenayah kecil yang dilakukan oleh remaja?</p>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q2')">A. Anti sosial</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q2')">B. Gengsterisme</div>
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q2')">C. Delinkuen</div>
+            </div>
+            <p class="quiz-feedback" id="q2-feedback"></p>
+        </div>
+        <div class="slide" id="slide18">
+            <h2>Kuiz 3/5</h2>
+            <p style="text-align:center;">Tingkah laku tidak hadir ke sekolah tanpa kebenaran dikenali sebagai...</p>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q3')">A. Ponteng</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q3')">B. Lepak</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q3')">C. Disruptif</div>
+            </div>
+            <p class="quiz-feedback" id="q3-feedback"></p>
+        </div>
+        <div class="slide" id="slide19">
+            <h2>Kuiz 4/5</h2>
+            <p style="text-align:center;">Manakah antara berikut BUKAN faktor penyumbang utama kepada isu bilazim?</p>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q4')">A. Pengaruh rakan sebaya</div>
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q4')">B. Pencapaian akademik yang cemerlang</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q4')">C. Konflik dalam keluarga</div>
+            </div>
+            <p class="quiz-feedback" id="q4-feedback"></p>
+        </div>
+        <div class="slide" id="slide20">
+            <h2>Kuiz 5/5</h2>
+            <p style="text-align:center;">Istilah umum bagi tingkah laku yang mengganggu kelancaran aktiviti di dalam kelas ialah...</p>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q5')">A. Anti sosial</div>
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'q5')">B. Tingkah laku disruptif</div>
+                <div class="quiz-option" onclick="checkAnswer(this, false, 'q5')">C. Delinkuen</div>
+            </div>
+            <p class="quiz-feedback" id="q5-feedback"></p>
+            <p style="margin-top:20px; font-size:1.5em; color: #a94442; visibility: hidden;" id="thank-you-message">Pembentangan Selesai. Terima Kasih!</p>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="nav-controls">
+            <button class="nav-btn" id="prevBtn">Sebelumnya</button>
+            <button class="nav-btn" id="nextBtn">Seterusnya</button>
+        </div>
+        <div id="slide-counter"></div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const slideCounter = document.getElementById('slide-counter');
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            currentSlide = index;
+            updateCounter();
+        }
+
+        function updateCounter() {
+            slideCounter.textContent = `Slaid ${currentSlide + 1} / ${totalSlides}`;
+        }
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            if (currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            }
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        });
+        
+        function checkAnswer(optionElement, isCorrect, quizId) {
+            const feedbackEl = document.getElementById(`${quizId}-feedback`);
+            const options = optionElement.parentElement.querySelectorAll('.quiz-option');
+
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+
+            if (isCorrect) {
+                optionElement.classList.add('correct');
+                feedbackEl.textContent = 'Betul! Jawapan yang tepat.';
+                feedbackEl.style.color = '#155724';
+            } else {
+                optionElement.classList.add('incorrect');
+                feedbackEl.textContent = 'Salah. Jawapan yang betul telah ditandakan.';
+                feedbackEl.style.color = '#721c24';
+                
+                options.forEach(opt => {
+                    const clickAttr = opt.getAttribute('onclick');
+                    if (clickAttr && clickAttr.includes('true')) {
+                        opt.classList.add('correct');
+                    }
+                });
+            }
+
+            if (quizId === 'q5') {
+                document.getElementById('thank-you-message').style.visibility = 'visible';
+            }
+        }
+
+        // Initial setup
+        showSlide(0);
+
+    </script>
+</body>
+</html>
